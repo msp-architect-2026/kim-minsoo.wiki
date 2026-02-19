@@ -14,7 +14,7 @@
 
 ---
 
-### 📅 2026.02.11 Raspberry Pi 5 SSH 프리징 및 SSD UASP 호환성 문제
+# 📅 2026.02.11 Raspberry Pi 5 SSH 프리징 및 SSD UASP 호환성 문제
 
 **1. 증상 (Symptom)**
 * 라즈베리파이 5 부팅 직후에는 SSH 접속 및 Ping 테스트가 정상이나, **VS Code Remote - SSH** 연결 시도 또는 일정 시간 경과 후 시스템이 멈춤(Freezing).
