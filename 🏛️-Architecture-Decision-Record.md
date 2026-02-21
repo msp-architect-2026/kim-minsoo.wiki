@@ -41,7 +41,7 @@
 
 ### ❌ ERD (Entity Relationship Diagram) 제외
 * **방어 논리:** 본 시스템은 RDBMS(관계형 데이터베이스)를 사용하지 않습니다. 
-* **대체 구현:** 비전 AI가 생성하는 **'영상 파일'**은 Longhorn 기반의 Block Storage 영역에 저장되며, 온도/소리 등의 **'시계열 데이터'**는 NoSQL 기반의 InfluxDB에 저장되므로, 전통적인 ERD 대신 **[Data Pipeline Architecture]** 흐름도로 설계 및 문서화를 대체했습니다.
+* **대체 구현:** 비전 AI가 생성하는 '영상 파일'은 Longhorn 기반의 Block Storage 영역에 저장되며, 온도/소리 등의 '시계열 데이터'는 NoSQL 기반의 InfluxDB에 저장되므로, 전통적인 ERD 대신 **[Data Pipeline Architecture]** 흐름도로 설계 및 문서화를 대체했습니다.
 
 ### ❌ 외부 API 명세서 (REST API Spec) 제외
 * **방어 논리:** 백엔드 웹 서버와 외부 프론트엔드가 HTTP REST API로 통신하는 구조가 아닙니다.
