@@ -1,1 +1,1 @@
-Welcome to the kim-minsu wiki!
+Welcome to the kim-minsoo wiki!
