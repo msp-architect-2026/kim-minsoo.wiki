@@ -1,4 +1,4 @@
-# 📂 Safe-Edge Blackbox Project
+# 📂 Safe-Edge Blackbox
 [🏠 Home](home)
 
 1. [🏛️ Architecture Decision Record](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%8F%9B%EF%B8%8F-Architecture-Decision-Record)
