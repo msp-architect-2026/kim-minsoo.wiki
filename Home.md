@@ -12,7 +12,7 @@ K3s와 Longhorn 기반의 3-Node 고가용성(HA) 아키텍처 및 무손실 DR 
 
 * [🏛️ Architecture Decision Record](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%8F%9B%EF%B8%8F-Architecture-Decision-Record)
   * 핵심 기술 스택(K3s, Longhorn 등) 도입 근거 및 엣지 환경 아키텍처 방어 논리
-* [🛡️ Disaster Recovery & Availability Policy](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%A1%EF%B8%8F-Disaster-Recovery-&-Availability-Policy)cy)
+* [🛡️ Disaster Recovery & Availability Policy](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%A1%EF%B8%8F-Disaster-Recovery-&-Availability-Policy)
   * Hot/Cold 데이터 계층화 및 RTO/RPO 달성을 위한 고가용성 및 망분리 정책
 * [💥 Chaos Engineering & Failover Test](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%92%A5-Chaos-Engineering-&-Failover-Test)
   * 극한 장애(전원 차단/네트워크 단절) 시뮬레이션 및 무중단 파드 승계(Failover) 검증
