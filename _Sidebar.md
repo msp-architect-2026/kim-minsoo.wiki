@@ -15,8 +15,9 @@
 
 * [💥 Chaos Engineering & Failover Test](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%92%A5-Chaos-Engineering-&-Failover-Test)
 
-* [🛠️ Troubleshooting & Operations Log](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%A0%EF%B8%8F-Troubleshooting-&-Operations-Log)
-
 * [📡 Monitoring & Alerting Policy](monitoring-test)
 
 * [🚨 Incident Response Playbook](playbook-test)
+
+* [🛠️ Troubleshooting & Operations Log](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%A0%EF%B8%8F-Troubleshooting-&-Operations-Log)
+
