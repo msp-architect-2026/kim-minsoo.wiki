@@ -6,7 +6,7 @@
 
 <br>
 
-2. [데이터 계층화 보존 전략 (Data Tiering Strategy)](https://github.com/msp-architect-2026/kim-minsoo/wiki/1.-%ED%95%B5%EC%8B%AC-%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EC%A7%80%ED%91%9C-(Core-DR-Metrics))
+2. [데이터 계층화 보존 전략 (Data Tiering Strategy)](https://github.com/msp-architect-2026/kim-minsoo/wiki/2.-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B3%84%EC%B8%B5%ED%99%94-%EB%B3%B4%EC%A1%B4-%EC%A0%84%EB%9E%B5-(Data-Tiering-Strategy))
 
 <br>
 
