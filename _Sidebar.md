@@ -1,1 +1,0 @@
-1. [🏛️ Architecture Decision Record](Architecture-Decision-Record)
