@@ -12,11 +12,11 @@ K3s와 Longhorn 기반의 3-Node 고가용성(HA) 아키텍처 및 무손실 DR 
 
 * [🏛️ Architecture Decision Record](Architecture-Decision-Record)
   * 핵심 기술 스택(K3s, Longhorn 등) 도입 근거 및 엣지 환경 아키텍처 방어 논리
-* **🛡️ Disaster Recovery & Availability Policy**
+* [🛡️ Disaster Recovery & Availability Policy](Disaster-Recovery-&-Availability-Policy)
   * Hot/Cold 데이터 계층화 및 RTO/RPO 달성을 위한 고가용성 및 망분리 정책
-* **📊 Capacity Planning & Hardware Specs**
-  * 엣지 환경(Raspberry Pi) 전력 한계 극복, 네트워크(MTU 9000) 튜닝 및 리소스 산정서
-* **💥 Chaos Engineering & Failover Test**
+* [💥 Chaos Engineering & Failover Test](Chaos-Engineering-&-Failover-Test)
   * 극한 장애(전원 차단/네트워크 단절) 시뮬레이션 및 무중단 파드 승계(Failover) 검증
-* **🛠️ Troubleshooting & Operations Log**
+* [📊 Capacity Planning & Hardware Specs](Capacity-Planning-&-Hardware-Specs)
+  * 엣지 환경(Raspberry Pi) 전력 한계 극복, 네트워크(MTU 9000) 튜닝 및 리소스 산정서
+* [🛠️ Troubleshooting & Operations Log](Troubleshooting-&-Operations-Log)
   * 펌웨어/커널 레벨(USB 컷오프, SSD 절전 모드 등) 하드웨어 이슈 트러블슈팅 일지
