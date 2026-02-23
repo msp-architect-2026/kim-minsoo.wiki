@@ -19,4 +19,4 @@ K3s와 Longhorn 기반의 3-Node 고가용성(HA) 아키텍처 및 무손실 DR 
 * [📊 Capacity Planning & Hardware Specs](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%93%8A-Capacity-Planning-&-Hardware-Specs)
   * 엣지 환경(Raspberry Pi) 전력 한계 극복, 네트워크(MTU 9000) 튜닝 및 리소스 산정서
 * [🛠️ Troubleshooting & Operations Log](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%A0%EF%B8%8F-Troubleshooting-&-Operations-Log)
-  * 펌웨어/커널 레벨(USB 컷오프, SSD 절전 모드 등) 하드웨어 이슈 트러블슈팅 일지
+  * 펌웨어/커널 레벨(USB 컷오프, SSD 절전 모드 등) 하드웨어 및 구현 중 이슈 트러블슈팅 일지
