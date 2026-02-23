@@ -4,6 +4,10 @@ Welcome to the kim-minsoo wiki!
 
 이 문서는 Safe-Edge Blackbox 프로젝트의 전체적인 개요와 핵심 목표를 안내하고, 운영 안정성과 기술적 구축의 밸런스를 맞춘 시스템 아키텍처 구성도(인프라 및 CI/CD)를 한눈에 파악할 수 있도록 돕는 메인 페이지입니다.
 
+프로젝트 소개 및 목표
+
+아키텍처 구성도
+
 ---
 
 ### 📌 Core Engineering Documents
