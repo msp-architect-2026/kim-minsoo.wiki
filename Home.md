@@ -2,8 +2,7 @@ Welcome to the kim-minsoo wiki!
 
 # Safe-Edge Blackbox Wiki 🛡️📦
 
-이 Wiki는 스마트 팩토리 재난 상황의 데이터 유실(Blackout)을 방지하기 위해,\
-K3s와 Longhorn 기반의 3-Node 고가용성(HA) 아키텍처 및 무손실 DR 설계(RPO 0초, RTO 1분 이내)를 정리한 엔지니어링 문서입니다.
+이 문서는 Safe-Edge Blackbox 프로젝트의 전체적인 개요와 핵심 목표를 안내하고, 운영 안정성과 기술적 구축의 밸런스를 맞춘 시스템 아키텍처 구성도(인프라 및 CI/CD)를 한눈에 파악할 수 있도록 돕는 메인 페이지입니다.
 
 ---
 
