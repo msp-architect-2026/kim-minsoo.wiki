@@ -3,7 +3,7 @@
 기술 스택에 대한 why 문서 추가 예정
 
 1. [운영체제 및 컴퓨팅 환경 (OS & Computing)](https://github.com/msp-architect-2026/kim-minsoo/wiki/1.-%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C-%EB%B0%8F-%EC%BB%B4%ED%93%A8%ED%8C%85-%ED%99%98%EA%B2%BD-(OS-&-Computing))
-  * Rasberry Pi OS Lite 선택 근거
+   * Rasberry Pi OS Lite 선택 근거
 <br>
 
 2. [컨테이너 오케스트레이션 (Container Orchestration)](https://github.com/msp-architect-2026/kim-minsoo/wiki/2.-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98-(Container-Orchestration))
