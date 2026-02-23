@@ -7,7 +7,7 @@ Welcome to the kim-minsoo wiki!
 ---
 
 ### 📌 Core Engineering Documents
-본 프로젝트의 설계 철학과 인프라 검증 과정은 우측 사이드바의 5가지 핵심 문서에 상세히 기록되어 있습니다.
+본 프로젝트의 설계 철학과 인프라 검증 과정은 우측 사이드바의 핵심 문서에 상세히 기록되어 있습니다.
 
 * [🏛️ Architecture Decision Record](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%8F%9B%EF%B8%8F-Architecture-Decision-Record)
   * 핵심 기술 스택(K3s, Longhorn 등) 도입 근거 및 엣지 환경 아키텍처 방어 논리
