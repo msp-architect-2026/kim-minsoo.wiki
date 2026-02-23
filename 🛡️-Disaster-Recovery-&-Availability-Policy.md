@@ -5,6 +5,7 @@
 1. [핵심 재해 복구 지표 (Core DR Metrics)](https://github.com/msp-architect-2026/kim-minsoo/wiki/1.-%ED%95%B5%EC%8B%AC-%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EC%A7%80%ED%91%9C-(Core-DR-Metrics))
 
 <br>
+
 2. [데이터 계층화 보존 전략 (Data Tiering Strategy)](https://github.com/msp-architect-2026/kim-minsoo/wiki/1.-%ED%95%B5%EC%8B%AC-%EC%9E%AC%ED%95%B4-%EB%B3%B5%EA%B5%AC-%EC%A7%80%ED%91%9C-(Core-DR-Metrics))
 
 <br>
