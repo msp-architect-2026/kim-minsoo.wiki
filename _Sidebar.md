@@ -1,1 +1,1 @@
-1. [test](🏛️ Architecture Decision Record)
+1. [test](Architecture Decision Record)
