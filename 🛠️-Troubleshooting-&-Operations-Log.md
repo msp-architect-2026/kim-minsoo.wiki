@@ -2,47 +2,8 @@
 
 ---
 
-## 📝 Ep 1. SSD 컨트롤러(UAS) 호환성 문제로 인한 시스템 프리징 (Deadlock)
+Ep 1. [SSD 컨트롤러(UAS) 호환성 문제로 인한 시스템 프리징 (Deadlock)](https://github.com/msp-architect-2026/kim-minsoo/wiki/Ep-1.-SSD-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC(UAS)-%ED%98%B8%ED%99%98%EC%84%B1-%EB%AC%B8%EC%A0%9C%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%94%84%EB%A6%AC%EC%A7%95-(Deadlock))
 
-### 🚨 문제 상황 (Symptom & Cause)
-* **증상:** 라즈베리파이 5 부팅 직후에는 SSH 접속 및 Ping이 정상이나, VS Code Remote 접속 등 I/O 부하가 발생하거나 일정 시간이 지나면 시스템이 완전히 멈춤(Freezing). 
-  * Ping 테스트 시 `Destination host unreachable` 발생.
-  * 커널 패닉 로그조차 남지 않고 쿨링 팬이 고속 회전하며, 특정 CPU 코어 사용률이 100%로 치솟는 현상(Interrupt Storm) 목격.
-* **원인:** 저가형 USB-to-SATA 어댑터 칩셋(ID: 7825:a2a4)과 리눅스의 UAS(USB Attached SCSI) 드라이버 간 호환성 충돌. 
-  * 멀티스레드(NCQ)로 데이터를 병렬 처리하는 UAS 특성상, 랜덤 I/O 과부하가 걸릴 때 어댑터 펌웨어가 이를 감당하지 못하고 데드락(Deadlock)에 빠짐.
+<br>
 
-### 💡 해결 방식 (Solution)
-* **단기 조치 (Quirks 커널 파라미터 주입):** 불안정한 UAS 모드를 커널 단에서 강제로 차단하고, 호환성이 높은 BOT(Bulk-Only Transport) 모드로 우회 동작하도록 설정.
-  * **조치 내용:** `/boot/firmware/cmdline.txt` 파일에 `usb-storage.quirks=7825:a2a4:u` 추가.
-* **장기 조치 (H/W 규격화):** 향후 K3s 기반의 Longhorn 분산 스토리지 구축 시 I/O 성능이 매우 중요하므로, UAS 프로토콜을 완벽히 지원하는 검증된 칩셋(예: ASMedia ASM1153E)이 탑재된 어댑터로 규격화 및 교체 권장.
-
-### 📚 배운 점 (Lessons Learned)
-* **어댑터는 단순한 선(Cable)이 아닌 컨트롤러 장비:** USB-SATA 커넥터를 단순 액세서리로 취급할 것이 아니라, 내부 칩셋의 펌웨어 호환성을 타는 독립적인 인프라 장비로 접근해야 함을 인지함.
-* **스토리지 프로토콜의 차이 체득:** 순차 처리 방식인 BOT(1차선 도로, 느리지만 안정적)와 병렬 처리 방식인 UAS(다차선 고속도로, 빠르지만 칩셋 지원 필수)의 구조적 차이를 이해하고 제어할 수 있게 됨.
-* **장애의 파급 반경 (Cascade Failure):** 단순한 디스크 컨트롤러 오류가 스토리지 단절에서 끝나지 않고, 인터럽트 폭풍(Interrupt Storm)을 유발해 CPU 자원을 100% 점유하고 시스템 전체를 기절시킬 수 있다는 커널 레벨의 연관성을 확인함.
-
----
-
-## 📝 Ep 2. 라즈베리파이 5 USB 전력 컷오프(Cut-off) 및 SSD 강제 절전(Auto-suspend) 방어
-
-### 🚨 문제 상황 (Symptom & Cause)
-* **증상:** * 부팅 초기 화면에 `"USB boot requires high current (5 volt 5 amp power supply)"` 경고 문구가 출력됨.
-  * 부팅 과정 중간이나, 부팅 완료 후 잠시 대기(Idle) 상태에 두면 SSD의 동작 LED가 꺼지면서 쉘(Shell)에 명령어 입력이 먹히지 않고 시스템이 완전히 멈춰버림(연결 단절).
-* **원인:** 두 가지 하드웨어/OS 정책이 복합적으로 맞물려 발생한 문제.
-  1. **전력 컷오프:** 라즈베리파이 5는 공식 27W 어댑터가 감지되지 않으면, 시스템 보호를 위해 USB 포트로 나가는 전력을 **600mA로 강제 제한**함. SSD가 부팅 시 순간적으로 끌어다 쓰는 전력 스파이크를 버티지 못하고 전원이 차단됨.
-  2. **커널 절전 모드:** 리눅스 커널의 `usbcore` 모듈은 데이터 입출력이 없으면 전력 소모를 줄이기 위해 USB 포트를 수면 모드(Suspend)로 전환함. 이때 외장 SSD 컨트롤러 칩셋이 커널의 기상(Wake-up) 신호에 제대로 응답하지 못해 통신 록(Lock)이 걸림.
-
-### 💡 해결 방식 (Solution)
-물리적인 SSD 탈거 후, Host PC에서 파티션 내부의 커널 설정 파일 2개를 수정하여 OS의 전원 관리 개입을 원천 차단.
-
-* **1. 전력 제한 강제 해제 (config.txt):**
-  * 라즈베리파이 펌웨어 레벨에서 USB 전원 제한을 풀기 위해 `/boot/firmware/config.txt` 최하단에 아래 설정 주입.
-  * `usb_max_current_enable=1`
-* **2. USB 자동 절전 기능 완전 무효화 (cmdline.txt):**
-  * 리눅스 커널이 특정 유휴 시간 후 절전 신호를 보내는 대기 시간을 '무한대(-1)'로 설정하여 포트를 24시간 액티브(Active) 상태로 강제.
-  * `/boot/firmware/cmdline.txt` 라인 맨 끝에 띄어쓰기 후 파라미터 주입.
-  * `usbcore.autosuspend=-1`
-
-### 📚 배운 점 (Lessons Learned)
-* **절전 모드와 서버 환경의 상극:** 일반적인 PC 환경에서는 유용한 '하드웨어 절전 기능'이, 24시간 데이터를 동기화하고 파드를 오케스트레이션해야 하는 K3s 엣지 환경(특히 Longhorn 분산 스토리지)에서는 치명적인 '통신 단절(Blackout)'의 주범이 될 수 있음을 뼈저리게 체득함.
-* **펌웨어/커널 레벨의 하드웨어 통제:** 단순히 고용량 어댑터(하드웨어 교체)를 구매하기 전, OS의 부트로더(`config.txt`)와 커널 파라미터(`cmdline.txt`) 튜닝을 통해 하드웨어의 전력 제어 로직을 엔지니어가 직접 우회하고 통제할 수 있다는 아키텍처적 접근법을 배움.
+Ep 2. [라즈베리파이 5 USB 전력 컷오프(Cut‐off) 및 SSD 강제 절전(Auto‐suspend) 방어](https://github.com/msp-architect-2026/kim-minsoo/wiki/Ep-2.-%EB%9D%BC%EC%A6%88%EB%B2%A0%EB%A6%AC%ED%8C%8C%EC%9D%B4-5-USB-%EC%A0%84%EB%A0%A5-%EC%BB%B7%EC%98%A4%ED%94%84(Cut%E2%80%90off)-%EB%B0%8F-SSD-%EA%B0%95%EC%A0%9C-%EC%A0%88%EC%A0%84(Auto%E2%80%90suspend)-%EB%B0%A9%EC%96%B4)
