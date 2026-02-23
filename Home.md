@@ -10,7 +10,7 @@ K3s와 Longhorn 기반의 3-Node 고가용성(HA) 아키텍처 및 무손실 DR 
 ### 📌 Core Engineering Documents
 본 프로젝트의 설계 철학과 인프라 검증 과정은 우측 사이드바의 5가지 핵심 문서에 상세히 기록되어 있습니다.
 
-* **🏛️ Architecture Decision Record**
+* (🏛️ Architecture Decision Record)(🏛️ Architecture Decision Record)
   * 핵심 기술 스택(K3s, Longhorn 등) 도입 근거 및 엣지 환경 아키텍처 방어 논리
 * **🛡️ Disaster Recovery & Availability Policy**
   * Hot/Cold 데이터 계층화 및 RTO/RPO 달성을 위한 고가용성 및 망분리 정책
