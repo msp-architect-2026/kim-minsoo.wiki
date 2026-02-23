@@ -9,3 +9,6 @@
 [3. 스토리지 및 데이터 보존 (Storage & Data Preservation)](https://github.com/msp-architect-2026/kim-minsoo/wiki/3.-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B3%B4%EC%A1%B4-(Storage-&-Data-Preservation))
 
 [4. 네트워크 및 외부 노출 (Network & Ingress)](https://github.com/msp-architect-2026/kim-minsoo/wiki/4.-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B0%8F-%EC%99%B8%EB%B6%80-%EB%85%B8%EC%B6%9C-(Network-&-Ingress))
+
+
+[🛑 [부록] 제외된 기술 문서 (Architecture Boundaries)](https://github.com/msp-architect-2026/kim-minsoo/wiki/%F0%9F%9B%91-%5B%EB%B6%80%EB%A1%9D%5D-%EC%A0%9C%EC%99%B8%EB%90%9C-%EA%B8%B0%EC%88%A0-%EB%AC%B8%EC%84%9C-(Architecture-Boundaries))
