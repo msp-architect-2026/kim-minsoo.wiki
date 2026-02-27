@@ -101,6 +101,7 @@
 
 ### 🎯 프로젝트 개요
 - [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 해결 접근, 핵심 목표
+- [🧱 기술 스택](https://github.com/msp-architect-2026/kim-minsoo/wiki/tech%E2%80%90stack) - 전체 기술 스택 레이어별 정리
 
 ### 🚀 로드맵 & 진행 현황
 - [🚀 로드맵 & 진행 현황](https://github.com/msp-architect-2026/kim-minsoo/wiki/Roadmap-&-Progress) — 2주 완성 일정 및 51개 태스크 현황
