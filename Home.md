@@ -26,14 +26,14 @@ Welcome to the kim-minsoo wiki!
 
 <br>
 
-* 🔄 CI/CD & GitOps Pipeline
+* [🔄 CI/CD & GitOps Pipeline](citest)
    * GitLab과 ArgoCD를 활용한 엣지 클러스터 배포 자동화 파이프라인 및 아키텍처 구성도
 
 <br>
 
 ### 📂 2. Build & Setup Guide
 
-* 🛠️ Step-by-Step Infrastructure Setup
+* 🛠️ [Step-by-Step Infrastructure Setup](sbstest)
    * 라즈베리파이 OS 세팅부터 K3s 클러스터 구성, Longhorn 프로비저닝까지의 단계별 실무 구축 매뉴얼
 
 <br>
@@ -46,12 +46,12 @@ Welcome to the kim-minsoo wiki!
 
 <br>
 
-* 📡 Monitoring & Alerting Policy
+* 📡 [Monitoring & Alerting Policy](matest)
    * Prometheus/Grafana 기반의 엣지 메트릭 수집(온도, 스토리지 I/O 등) 및 장애 발생 시 Alert 발송 정책
 
 <br>
 
-* 🚨 Incident Response Playbook
+* 🚨 [Incident Response Playbook](irptest)
    * 장애 인지부터 서비스 정상화까지의 비상 연락망(Escalation Matrix) 및 표준 운영 절차(SOP)
 <br>
 
