@@ -1,6 +1,6 @@
 # 📂 Core Architecture & Policies
 
-* [🏛️ 아](https://github.com/msp-architect-2026/kim-minsoo/wiki/Architecture-Decision-Record)
+* [🏛️ Architecture Decision Record](https://github.com/msp-architect-2026/kim-minsoo/wiki/Architecture-Decision-Record)
 
 * [🛡️ Disaster Recovery & Availability Policy](https://github.com/msp-architect-2026/kim-minsoo/wiki/Disaster-Recovery-&-Availability-Policy)
 
