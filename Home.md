@@ -97,7 +97,7 @@
 - [Data Lifecycle](Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
 
 ### 🎯 Project Overview
-- [프로젝트 개요](Project-Overview) — 문제 정의, 기술 스택, 아키텍처 경계
+- [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 기술 스택, 아키텍처 경계
 
 ### 🚀 Roadmap & Progress
 - [개발 로드맵 & Todo](Roadmap-and-Progress) — 2주 완성 일정 및 51개 태스크 현황
