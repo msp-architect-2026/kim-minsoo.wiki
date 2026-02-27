@@ -12,7 +12,7 @@
 | [Ep 1](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep1) | SSD 컨트롤러(UAS) 호환성 문제로 인한 시스템 프리징 | 하드웨어 / 커널 | ✅ 해결 |
 | [Ep 2](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep2) | 엣지 클러스터 구축 중 네트워크 단절 | K3s | ✅ 해결 |
 | [Ep 3](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep3) | 노드 IP 대역 불일치 및 K3s 무한 대기 | K3s | ✅ 해결 |
+| [Ep 4](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep4) | Master Node Taint 설정에 대한 Tolearant 설정 실패 | K3s | ✅ 해결 |
 |  |  |  |  |
-
 
 
