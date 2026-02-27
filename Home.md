@@ -95,9 +95,9 @@
 - [🖥️ 시스템 아키텍처](https://github.com/msp-architect-2026/kim-minsoo/wiki/System-Architecture) — Control/Data Plane 분리 설계, IP 구성, 보안 정책
 - [📍 하드웨어 배치](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-Layout) — 물리 배치도 (Safe / Buffer / Danger Zone), 노드 스펙
 - [💾 데이터 생명주기](https://github.com/msp-architect-2026/kim-minsoo/wiki/Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
-- [🏛️ 기술 선택 근거 (ADR)](Architecture-Decision-Record) — 핵심 기술 스택 도입 근거 및 대안 비교
-- [🛡️ 재해 복구 & 가용성 정책](Disaster-Recovery-&-Availability-Policy) — RPO/RTO 달성 전략, 망분리 정책
-- [📊 용량 계획 & 하드웨어 스펙](Capacity-Planning-&-Hardware-Specs) — 노드 스펙 산정 근거, TCO 분석
+- [🏛️ 기술 선택 근거 (ADR)](https://github.com/msp-architect-2026/kim-minsoo/wiki/Architecture-Decision-Record) — 핵심 기술 스택 도입 근거 및 대안 비교
+- [🛡️ 재해 복구 & 가용성 정책](https://github.com/msp-architect-2026/kim-minsoo/wiki/Disaster-Recovery-&-Availability-Policy) — RPO/RTO 달성 전략, 망분리 정책
+- [📊 용량 계획 & 하드웨어 스펙](https://github.com/msp-architect-2026/kim-minsoo/wiki/Capacity-Planning-&-Hardware-Specs) — 노드 스펙 산정 근거, TCO 분석
 
 ### 🎯 프로젝트 개요
 - [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 기술 스택, 아키텍처 경계
