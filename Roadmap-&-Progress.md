@@ -95,26 +95,26 @@
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 20 | [Kubernetes] Longhorn 설치 | 🔄 In Progress | Worker 노드의 SSD 간 실시간 데이터 복제를 담당하는 핵심 분산 스토리지 엔진 설치 |
-| 21 | [네트워크] (선택) MTU 9000 설정 | ⬜ Ready | 영상 스트리밍과 Longhorn 복제 트래픽 충돌 방지를 위한 Jumbo Frame 설정 |
-| 22 | [Kubernetes] 테스트용 PV/PVC 생성 | ⬜ Ready | K3s가 Longhorn 볼륨에 파일을 읽고 쓸 수 있는지 시험용 스토리지 공간을 만들어보는 검증 |
-| 23 | [Kubernetes] Longhorn 순환 저장(Retention) 및 용량 임계치(60GB) 설정 | ⬜ Ready | SSD가 꽉 차서 시스템이 멈추지 않도록 오래된 데이터를 자동 삭제하는 안전장치 설정 |
-| 24 | [Docker] 내부 데이터 수집 확인 | ⬜ Ready | AI 파드가 생성한 데이터가 컨테이너 내부 볼륨에 정상 저장되는지 확인 |
+| 20 | [Kubernetes] Longhorn 설치 | ✅ Review | Worker 노드의 SSD 간 실시간 데이터 복제를 담당하는 핵심 분산 스토리지 엔진 설치 |
+| 21 | [네트워크] (선택) MTU 9000 설정 | ✅ Review | 영상 스트리밍과 Longhorn 복제 트래픽 충돌 방지를 위한 Jumbo Frame 설정 |
+| 22 | [Kubernetes] 테스트용 PV/PVC 생성 | ✅ Review | K3s가 Longhorn 볼륨에 파일을 읽고 쓸 수 있는지 시험용 스토리지 공간을 만들어보는 검증 |
+| 23 | [Kubernetes] Longhorn 순환 저장(Retention) 및 용량 임계치(60GB) 설정 | ✅ Review | SSD가 꽉 차서 시스템이 멈추지 않도록 오래된 데이터를 자동 삭제하는 안전장치 설정 |
+| 24 | [Docker] 내부 데이터 수집 확인 | ✅ Review | AI 파드가 생성한 데이터가 컨테이너 내부 볼륨에 정상 저장되는지 확인 |
 
 #### 🌐 네트워크 Ingress
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 25 | [네트워크] 외부 통신용 로드밸런서(MetalLB) 설치 | ⬜ Ready | 온프레미스 사설망에서 클러스터 서비스에 가상 IP(VIP)를 부여하는 네트워크 문지기 설치 |
-| 26 | [네트워크] 트래픽 라우팅용 인그레스(Traefik) 연동 및 설정 | ⬜ Ready | 서비스별로 트래픽을 올바르게 안내하는 라우팅 규칙 설정 |
+| 25 | [네트워크] 외부 통신용 로드밸런서(MetalLB) 설치 | ✅ Review | 온프레미스 사설망에서 클러스터 서비스에 가상 IP(VIP)를 부여하는 네트워크 문지기 설치 |
+| 26 | [네트워크] 트래픽 라우팅용 인그레스(Traefik) 연동 및 설정 | ✅ Review | 서비스별로 트래픽을 올바르게 안내하는 라우팅 규칙 설정 |
 
 #### 🚀 Day 6: DevOps 구축
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 27 | [ArgoCD] Master 노드에 ArgoCD 설치 | ⬜ Ready | GitLab에 코드를 올리면 클러스터에 자동으로 배포해주는 GitOps 배달부 설치 |
-| 28 | [Git] PC의 GitLab과 ArgoCD 연동 | ⬜ Ready | 코드 저장소와 자동 배포 시스템을 서로 연결하여 자동화 파이프라인 완성 |
-| 29 | [ArgoCD] Hello World 앱 배포 | ⬜ Ready | Git Push → 자동 배포 파이프라인이 정상 작동하는지 테스트 앱으로 검증 |
+| 27 | [ArgoCD] Master 노드에 ArgoCD 설치 | ✅ Review | GitLab에 코드를 올리면 클러스터에 자동으로 배포해주는 GitOps 배달부 설치 |
+| 28 | [Git] PC의 GitLab과 ArgoCD 연동 | ✅ Review | 코드 저장소와 자동 배포 시스템을 서로 연결하여 자동화 파이프라인 완성 |
+| 29 | [ArgoCD] Hello World 앱 배포 | ✅ Review | Git Push → 자동 배포 파이프라인이 정상 작동하는지 테스트 앱으로 검증 |
 
 #### 🔍 Day 7: 중간 점검
 
@@ -201,13 +201,13 @@ Week 1 Foundation
   ✅ Day 3  K3s 클러스터       (4/4)  완료
   ✅ Day 4  하드웨어 테스트    (4/4)  완료
   ✅ Day 5  AI 모듈 테스트     (5/5)  완료
-  🔄 Day 4+ Longhorn & 네트워크 (0/4)  진행 중 ← 현재 위치
-  ⬜ Day 6  DevOps 구축        (0/3)  대기
-  ⬜ Day 7  중간 점검          (0/2)  대기
+  ✅ Day 4+ Longhorn & 네트워크 (4/4)  완료
+  ✅ Day 6  DevOps 구축        (3/3)  완료 
+  🔄 Day 7  중간 점검          (0/2)  대기 
 
 Week 2 Integration
 ─────────────────────────────────────────────────
-  ⬜ Day 8  모니터링           (0/5)  대기
+  🔄 Day 8  모니터링           (0/5)  진행 중
   ⬜ Day 9  앱 배포            (0/3)  대기
   ⬜ Day 10 Failover 설정      (0/2)  대기
   ⬜ Day 11 Crash Test         (0/3)  대기
@@ -215,6 +215,6 @@ Week 2 Integration
   ⬜ Day 13 시연 촬영          (0/2)  대기
   ⬜ Day 14 마무리             (0/2)  대기
 
-전체 진행률: 19 / 51 (37%)  🔄 Longhorn 설치 진행 중
+전체 진행률: 26 / 51 (51%)  🔄 Prometheus/InfluxDB 설치 진행 중
 ```
 
