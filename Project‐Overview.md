@@ -154,6 +154,3 @@ Safe-Edge Blackbox의 접근
 - **이유:** 프론트엔드 ↔ 백엔드 HTTP 통신 구조가 아닙니다.
 - **대체:** 엣지 디바이스 간 K3s 내부 네트워킹 + 센서 데이터 JSON 페이로드 구조 명세로 대체
 
----
-
-*→ 다음: [🏗️ Architecture — System Architecture](Architecture)*
