@@ -20,7 +20,7 @@
 **메모**
 
 > IP를 192.168.0.- 대역으로 고정
-> 트러블슈팅 [ep1](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep1)
+> 트러블슈팅 ep[1](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep1)
 
 ---
 
