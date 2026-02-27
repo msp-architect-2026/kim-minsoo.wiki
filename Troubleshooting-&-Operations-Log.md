@@ -17,6 +17,7 @@
 | [Ep 6](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep6) | Traefik Ingress 경로 설정 시 Longhorn 및 dashboard 접근 불가 | K3s-Ingress | ✅ 해결 |
 | [Ep 7](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep7) | gitlab-ArgoCD 인프라 연동 실패 | gitlab, ArcoCD | ✅ 해결 |
 | [Ep 8](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep8) | ArgoCD pod CrashLoopBackOff | ArcoCD, CRD | ✅ 해결 |
+| [Ep 9](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep9) | 원격 레포지토리 empty 문제로 인한 접근 불가 | gitlab, ArcoCD | ✅ 해결 |
 |  |  |  |  |
 
 
