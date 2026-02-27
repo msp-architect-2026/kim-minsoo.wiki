@@ -2,7 +2,7 @@
 
 🏠 [Home](home)
 
-🎯 [Project Overview](po)
+🎯 [Project Overview](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview)
 
 🏗️ [Architecture](at)
 
