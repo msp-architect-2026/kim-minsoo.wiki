@@ -15,6 +15,7 @@
 | [Ep 4](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep4) | Master Node Taint 설정에 대한 Tolearant 설정 실패 | K3s-Taint | ✅ 해결 |
 | [Ep 5](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep5) | MetalLB 설정 중 IP 충돌로 인한 클러스터 재구축 | K3s-Loadbalancer | ✅ 해결 |
 | [Ep 6](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep6) | Traefik Ingress 경로 설정 시 Longhorn 및 dashboard 접근 불가 | K3s-Ingress | ✅ 해결 |
+| [Ep 7](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep7) | gitlab-ArgoCD 인프라 연동 실패 | gitlab, ArcoCD | ✅ 해결 |
 |  |  |  |  |
 
 
