@@ -131,7 +131,7 @@
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 32 | [Kubernetes] Prometheus/InfluxDB 설치 | ⬜ Ready | 클러스터 메트릭(CPU, 온도 등)과 센서 시계열 데이터를 수집하는 기록원 설치 |
+| 32 | [Kubernetes] Prometheus/InfluxDB 설치 | 🔄 In Progress | 클러스터 메트릭(CPU, 온도 등)과 센서 시계열 데이터를 수집하는 기록원 설치 |
 | 33 | [스토리지] InfluxDB 센서 데이터 Longhorn PVC 연동 | ⬜ Ready | W2 파괴 시 센서 데이터도 소실되지 않도록 InfluxDB 저장 경로를 Longhorn 볼륨에 연결 |
 | 34 | [네트워크] 모니터링 서비스 NodePort 개방 | ⬜ Ready | PC의 Grafana가 클러스터 내부 수집 엔드포인트에 접근할 수 있도록 네트워크 포트 개방 |
 | 35 | [Grafana] PC Grafana 연결 | ⬜ Ready | PC Grafana에서 클러스터 내부 데이터 소스(Prometheus, InfluxDB)를 데이터 소스로 연결 |
