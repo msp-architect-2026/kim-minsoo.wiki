@@ -89,38 +89,41 @@
 
 ## 📚 문서 구조 안내
 
-### 🏗️ Architecture
+### 🏗️ 아키텍처
 시스템의 설계 철학과 구조를 이해하고 싶다면 여기서 시작하세요.
 
-- [System Architecture](https://github.com/msp-architect-2026/kim-minsoo/wiki/System-Architecture) — Control/Data Plane 분리 설계, IP 구성, 보안 정책
-- [Hardware Layout](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-Layout) — 물리 배치도 (Safe / Buffer / Danger Zone), 노드 스펙
-- [Data Lifecycle](https://github.com/msp-architect-2026/kim-minsoo/wiki/Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
+- [🖥️ 시스템 아키텍처](https://github.com/msp-architect-2026/kim-minsoo/wiki/System-Architecture) — Control/Data Plane 분리 설계, IP 구성, 보안 정책
+- [📍 하드웨어 배치](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-Layout) — 물리 배치도 (Safe / Buffer / Danger Zone), 노드 스펙
+- [💾 데이터 생명주기](https://github.com/msp-architect-2026/kim-minsoo/wiki/Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
+- [🏛️ 기술 선택 근거 (ADR)](Architecture-Decision-Record) — 핵심 기술 스택 도입 근거 및 대안 비교
+- [🛡️ 재해 복구 & 가용성 정책](Disaster-Recovery-&-Availability-Policy) — RPO/RTO 달성 전략, 망분리 정책
+- [📊 용량 계획 & 하드웨어 스펙](Capacity-Planning-&-Hardware-Specs) — 노드 스펙 산정 근거, TCO 분석
 
-### 🎯 Project Overview
+### 🎯 프로젝트 개요
 - [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 기술 스택, 아키텍처 경계
 
-### 🚀 Roadmap & Progress
-- [개발 로드맵 & Todo](https://github.com/msp-architect-2026/kim-minsoo/wiki/Roadmap-&-Progress) — 2주 완성 일정 및 51개 태스크 현황
+### 🚀 로드맵 & 진행 현황
+- [🚀 로드맵 & 진행 현황](https://github.com/msp-architect-2026/kim-minsoo/wiki/Roadmap-&-Progress) — 2주 완성 일정 및 51개 태스크 현황
 
-### 🛠️ Tech Wiki
+### 🛠️ 기술 위키
 기술 영역별 심화 문서입니다.
 
-- [Hardware & Sensor Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-&-Sensor-Wiki) — 라즈베리파이 세팅, 센서 연결, 트러블슈팅
-- [Kubernetes (K3s) Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Kubernetes-(K3s)-Wiki) — 클러스터 구성, Failover 튜닝, ADR
-- [Edge AI Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Edge-AI-Wiki) — YOLOv8, YAMNet, 멀티모달 감지 파이프라인
-- [DevOps Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/DevOps-Wiki) — GitLab, ArgoCD GitOps 파이프라인
-- [Monitoring Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Monitoring-Wiki) — Prometheus, InfluxDB, Grafana 구성
+- [⚙️ 하드웨어 & 센서](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-&-Sensor-Wiki) — 라즈베리파이 세팅, 센서 연결, 트러블슈팅
+- [☸️ 쿠버네티스 (K3s)](https://github.com/msp-architect-2026/kim-minsoo/wiki/Kubernetes-(K3s)-Wiki) — 클러스터 구성, Failover 튜닝, ADR
+- [🤖 엣지 AI](https://github.com/msp-architect-2026/kim-minsoo/wiki/Edge-AI-Wiki) — YOLOv8, YAMNet, 멀티모달 감지 파이프라인
+- [🚀 DevOps](https://github.com/msp-architect-2026/kim-minsoo/wiki/DevOps-Wiki) — GitLab, ArgoCD GitOps 파이프라인
+- [📊 모니터링](https://github.com/msp-architect-2026/kim-minsoo/wiki/Monitoring-Wiki) — Prometheus, InfluxDB, Grafana 구성
 
-### 🎬 Scenarios
+### 🎬 시나리오
 실제 운용 시나리오를 단계별로 설명합니다.
 
-- [Phase 1: 평시 운영](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-1-Normal-Operation) — 정상 감시 상태
-- [Phase 2: 사고 발생](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-2-Incident) — 전원 차단 시뮬레이션 (Hard Blackout)
-- [Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition) — 네트워크 단절 및 임무 승계
+- [🟢 Phase 1: 평시 운영](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-1-Normal-Operation) — 정상 감시 상태
+- [🔴 Phase 2: 사고 발생](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-2-Incident) — 전원 차단 시뮬레이션 (Hard Blackout)
+- [🟠 Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition) — 네트워크 단절 및 임무 승계
 
-### 📝 Development Log
-- [구현 일지](https://github.com/msp-architect-2026/kim-minsoo/wiki/Development-Log) — 주차별 빌드 과정 및 이슈 기록
-- [트러블슈팅 모음](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log) — 하드웨어·커널 레벨 이슈 해결 기록
+### 📝 개발 기록
+- [📝 개발 일지](https://github.com/msp-architect-2026/kim-minsoo/wiki/Development-Log) — 주차별 빌드 과정 및 이슈 기록
+- [🔨 트러블슈팅 로그](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log) — 하드웨어·커널 레벨 이슈 해결 기록
 
 ---
 
@@ -142,4 +145,5 @@
 ---
 
 > 📅 **프로젝트 기간:** 2026년 2주 완성 목표
+
 > 🎬 **시연 영상:** *(완성 후 링크 추가 예정)*
