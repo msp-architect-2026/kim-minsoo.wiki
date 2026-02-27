@@ -100,7 +100,7 @@
 - [📊 용량 계획 & 하드웨어 스펙](https://github.com/msp-architect-2026/kim-minsoo/wiki/Capacity-Planning-&-Hardware-Specs) — 노드 스펙 산정 근거, TCO 분석
 
 ### 🎯 프로젝트 개요
-- [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 기술 스택, 아키텍처 경계
+- [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 해결 접근, 핵심 목표
 
 ### 🚀 로드맵 & 진행 현황
 - [🚀 로드맵 & 진행 현황](https://github.com/msp-architect-2026/kim-minsoo/wiki/Roadmap-&-Progress) — 2주 완성 일정 및 51개 태스크 현황
