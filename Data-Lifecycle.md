@@ -172,6 +172,3 @@ Worker 2 앱이 /data/hot-storage 에 파일 쓰기 요청
   관리자: Worker 1에서 사고 직전 영상 즉시 재생 가능 🎬
 ```
 
----
-
-*→ 다음: [🚀 Roadmap & Progress](Roadmap-and-Progress)*
