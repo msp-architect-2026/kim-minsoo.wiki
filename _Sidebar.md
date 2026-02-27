@@ -6,6 +6,8 @@
 
 * [📊 Capacity Planning & Hardware Specs](https://github.com/msp-architect-2026/kim-minsoo/wiki/Planning-&-Hardware-Specs)
 
+* [🔄 CI/CD & GitOps Pipeline](citest)
+
 # 📂 Build & Setup Guide
 
 * [🏗️ Step-by-Step Infrastructure Setup](setup-test)
