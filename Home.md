@@ -92,35 +92,35 @@
 ### 🏗️ Architecture
 시스템의 설계 철학과 구조를 이해하고 싶다면 여기서 시작하세요.
 
-- [System Architecture](Architecture) — Control/Data Plane 분리 설계, IP 구성, 보안 정책
-- [Hardware Layout](Hardware-Layout) — 물리 배치도 (Safe / Buffer / Danger Zone), 노드 스펙
-- [Data Lifecycle](Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
+- [System Architecture](https://github.com/msp-architect-2026/kim-minsoo/wiki/System-Architecture) — Control/Data Plane 분리 설계, IP 구성, 보안 정책
+- [Hardware Layout](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-Layout) — 물리 배치도 (Safe / Buffer / Danger Zone), 노드 스펙
+- [Data Lifecycle](https://github.com/msp-architect-2026/kim-minsoo/wiki/Data-Lifecycle) — Hot/Cold Tiering 전략, RPO 0초 달성 방법
 
 ### 🎯 Project Overview
-- [프로젝트 개요](Project-Overview) — 문제 정의, 기술 스택, 아키텍처 경계
+- [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview) — 문제 정의, 기술 스택, 아키텍처 경계
 
 ### 🚀 Roadmap & Progress
-- [개발 로드맵 & Todo](Roadmap-and-Progress) — 2주 완성 일정 및 51개 태스크 현황
+- [개발 로드맵 & Todo](https://github.com/msp-architect-2026/kim-minsoo/wiki/Roadmap-&-Progress) — 2주 완성 일정 및 51개 태스크 현황
 
 ### 🛠️ Tech Wiki
 기술 영역별 심화 문서입니다.
 
-- [Hardware & Sensor Wiki](Hardware-Wiki) — 라즈베리파이 세팅, 센서 연결, 트러블슈팅
-- [Kubernetes (K3s) Wiki](K3s-Wiki) — 클러스터 구성, Failover 튜닝, ADR
-- [Edge AI Wiki](Edge-AI-Wiki) — YOLOv8, YAMNet, 멀티모달 감지 파이프라인
-- [DevOps Wiki](DevOps-Wiki) — GitLab, ArgoCD GitOps 파이프라인
-- [Monitoring Wiki](Monitoring-Wiki) — Prometheus, InfluxDB, Grafana 구성
+- [Hardware & Sensor Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-&-Sensor-Wiki) — 라즈베리파이 세팅, 센서 연결, 트러블슈팅
+- [Kubernetes (K3s) Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Kubernetes-(K3s)-Wiki) — 클러스터 구성, Failover 튜닝, ADR
+- [Edge AI Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Edge-AI-Wiki) — YOLOv8, YAMNet, 멀티모달 감지 파이프라인
+- [DevOps Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/DevOps-Wiki) — GitLab, ArgoCD GitOps 파이프라인
+- [Monitoring Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Monitoring-Wiki) — Prometheus, InfluxDB, Grafana 구성
 
 ### 🎬 Scenarios
 실제 운용 시나리오를 단계별로 설명합니다.
 
-- [Phase 1: 평시 운영](Scenario-Phase1) — 정상 감시 상태
-- [Phase 2: 사고 발생](Scenario-Phase2) — 전원 차단 시뮬레이션 (Hard Blackout)
-- [Phase 3: Failover](Scenario-Phase3) — 네트워크 단절 및 임무 승계
+- [Phase 1: 평시 운영](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-1-Normal-Operation) — 정상 감시 상태
+- [Phase 2: 사고 발생](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-2-Incident) — 전원 차단 시뮬레이션 (Hard Blackout)
+- [Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition) — 네트워크 단절 및 임무 승계
 
 ### 📝 Development Log
-- [구현 일지](Development-Log) — 주차별 빌드 과정 및 이슈 기록
-- [트러블슈팅 모음](Troubleshooting) — 하드웨어·커널 레벨 이슈 해결 기록
+- [구현 일지](https://github.com/msp-architect-2026/kim-minsoo/wiki/Development-Log) — 주차별 빌드 과정 및 이슈 기록
+- [트러블슈팅 모음](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log) — 하드웨어·커널 레벨 이슈 해결 기록
 
 ---
 
