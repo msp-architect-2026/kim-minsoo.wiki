@@ -162,6 +162,3 @@ kubectl taint nodes master node-role.kubernetes.io/master=true:NoSchedule
 - 라즈베리파이의 제한된 리소스에서 불필요한 오버헤드 제거
 - 서비스별 라우팅 규칙을 Ingress 리소스 하나로 선언적 관리
 
----
-
-*→ 다음: [📍 Hardware Layout](Hardware-Layout)*
