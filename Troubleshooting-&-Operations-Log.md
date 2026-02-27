@@ -219,30 +219,4 @@ uptime         # 장시간 Idle 후에도 연결 유지 확인
   엣지 환경에서 안정적인 스토리지 운영 가능
 ```
 
----
 
-## 📝 신규 이슈 작성 템플릿
-
-새로운 이슈가 발생하면 아래 형식으로 추가합니다.
-
-```markdown
-## Ep N. [이슈 제목]
-
-### 🚨 문제 상황 (Symptom & Cause)
-
-**증상**
-- 관찰된 현상을 구체적으로 기술
-
-**원인 분석**
-- 근본 원인 규명 과정
-
-### 💡 해결 방식 (Solution)
-- 단계별 해결 방법 및 명령어
-
-### 📚 배운 점 (Lessons Learned)
-- 이 이슈를 통해 체득한 인사이트
-```
-
----
-
-*→ 관련 문서: [⚙️ Hardware & Sensor Wiki](Hardware-Wiki) | [📝 Development Log](Development-Log)*
