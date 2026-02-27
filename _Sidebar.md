@@ -15,9 +15,9 @@
 * [🖥️ 시스템 아키텍처](https://github.com/msp-architect-2026/kim-minsoo/wiki/System-Architecture)
 * [📍 하드웨어 배치](https://github.com/msp-architect-2026/kim-minsoo/wiki/Hardware-Layout)
 * [💾 데이터 생명주기](https://github.com/msp-architect-2026/kim-minsoo/wiki/Data-Lifecycle)
-* [🏛️ 기술 선택 근거 (ADR)](Architecture-Decision-Record)
-* [🛡️ 재해 복구 & 가용성 정책](Disaster-Recovery-&-Availability-Policy)
-* [📊 용량 계획 & 하드웨어 스펙](Capacity-Planning-&-Hardware-Specs)
+* [🏛️ 기술 선택 근거 (ADR)](https://github.com/msp-architect-2026/kim-minsoo/wiki/Architecture-Decision-Record)
+* [🛡️ 재해 복구 & 가용성 정책](https://github.com/msp-architect-2026/kim-minsoo/wiki/Disaster-Recovery-&-Availability-Policy)
+* [📊 용량 계획 & 하드웨어 스펙](https://github.com/msp-architect-2026/kim-minsoo/wiki/Capacity-Planning-&-Hardware-Specs)
 
 ---
 
