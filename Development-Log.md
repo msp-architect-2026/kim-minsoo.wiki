@@ -19,7 +19,8 @@
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> IP를 192.168.0.- 대역으로 고정
+> 트러블슈팅 [ep1](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep1)
 
 ---
 
@@ -32,7 +33,8 @@
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> hostPC에서 docker desktop을 구성하여 GitLab 실행
+> hostPC에서 docker desktop을 구성하여 Grafana 실행
 
 ---
 
@@ -46,7 +48,7 @@
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> 트러블슈팅 ep[2](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep2), [3](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep3), [4](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep4)
 
 ---
 
