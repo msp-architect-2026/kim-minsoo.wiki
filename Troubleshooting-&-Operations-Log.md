@@ -19,6 +19,7 @@
 | [Ep 8](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep8) | ArgoCD pod CrashLoopBackOff | ArcoCD, CRD | ✅ 해결 |
 | [Ep 9](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep9) | 원격 레포지토리 empty 문제로 인한 접근 불가 | gitlab, ArcoCD | ✅ 해결 |
 | [Ep 10](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep10) | 라즈베리파이(ARM) 비호환 이미지 배포로 인한 파드 생성 불가 | gitlab, ArcoCD | ✅ 해결 |
+| [Ep 11](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep11) | wiki 페이지 미표시 문제 | github wiki | ✅ 해결 |
 |  |  |  |  |
 
 
