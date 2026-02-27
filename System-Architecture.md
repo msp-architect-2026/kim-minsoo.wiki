@@ -37,7 +37,7 @@
                 │
                 │ NFS (Cold Archive)
    ┌────────────▼─────────────┐
-   │  Host PC (192.168.0.100) │
+   │  Host PC (10.10.10.100) │
    │  • NFS Server (Cold Data)│
    │  • GitLab                │
    │  • Grafana               │
@@ -52,18 +52,18 @@
 
 | 호스트 | 호스트명 | IP 주소 | 역할 |
 |---|---|---|---|
-| Raspberry Pi 5 (4GB) | `master` | `192.168.0.10` | K3s Control Plane, ArgoCD |
-| Raspberry Pi 5 (8GB) | `worker-1` | `192.168.0.11` | Hot Standby, 데이터 보존 |
-| Raspberry Pi 5 (8GB) | `worker-2` | `192.168.0.12` | Active AI 감시, 데이터 생성 |
-| Host PC | `host-pc` | `192.168.0.100` | NFS, GitLab, Grafana |
+| Raspberry Pi 5 (4GB) | `master` | `10.10.10.10` | K3s Control Plane, ArgoCD |
+| Raspberry Pi 5 (8GB) | `worker-1` | `10.10.10.11` | Hot Standby, 데이터 보존 |
+| Raspberry Pi 5 (8GB) | `worker-2` | `10.10.10.12` | Active AI 감시, 데이터 생성 |
+| Host PC | `host-pc` | `10.10.10.100` | NFS, GitLab, Grafana |
 
-> 💡 모든 노드는 동일한 L2 스위치에 연결된 `192.168.0.x` 사설망 내에서만 통신합니다.
+> 💡 모든 노드는 동일한 L2 스위치에 연결된 `10.10.10.x` 사설망 내에서만 통신합니다.
 > 외부 인터넷 접속은 차단된 **완전한 폐쇄망(Air-gap)** 환경입니다.
 
 ### 🌐 네트워크 트래픽 흐름
 
 ```
-[외부 접근 차단] ── 방화벽 ──► 192.168.0.x 사설망
+[외부 접근 차단] ── 방화벽 ──► 10.10.10.x 사설망
                                       │
                          ┌────────────┼────────────┐
                          │            │            │
