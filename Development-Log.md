@@ -62,7 +62,7 @@
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> NFS 폴더 구성 확인 및 연결 테스트 완료
 
 ---
 
@@ -77,36 +77,39 @@
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> YOLO, YAMNet 이미지화 및 컨테이너 환경 실행 확인
+> YOLO, YAMNet 레이블 분류 가준 필요
 
 ---
 
 ### Day 6 ⚙️ Longhorn & 네트워크 (진행 중)
 
 **진행 항목**
-- 🔄 Longhorn 설치 — **현재 진행 중**
-- ⬜ MTU 9000 설정
-- ⬜ 테스트용 PV/PVC 생성
-- ⬜ Longhorn 용량 임계치(60GB) 설정
-- ⬜ MetalLB 설치
-- ⬜ Traefik Ingress 설정
+- ✅ Longhorn 설치 
+- ⬜ MTU 9000 설정 - 최종 테스트시 필요한 경우 실행
+- ✅ 테스트용 PV/PVC 생성
+- ✅ Longhorn 용량 임계치(60GB) 설정
+- ✅ MetalLB 설치
+- ✅ Traefik Ingress 설정
 
 **메모**
 
-> *(작업 중 특이사항, 결정 사항 등을 여기에 기록)*
+> MetalLB를 설치하며 트러블슈팅 ep[5](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep5) 발생
+> 이 후 독립망 대역을 10.10.10.- 대역으로 전면 수정
+> 트러블슈팅 ep[6](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep6)
 
 ---
 
 ### Day 6 🚀 DevOps 구축
 
 **예정 항목**
-- ⬜ Master에 ArgoCD 설치
-- ⬜ GitLab ↔ ArgoCD 연동
-- ⬜ Hello World 자동 배포 테스트
+- ✅ Master에 ArgoCD 설치
+- ✅ GitLab ↔ ArgoCD 연동
+- ✅ Hello World 자동 배포 테스트
 
 **메모**
 
-> *(완료 후 기록)*
+> 트러블슈팅 ep[7](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep7), [8](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep8), [9](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep9), [10](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep10)
 
 ---
 
