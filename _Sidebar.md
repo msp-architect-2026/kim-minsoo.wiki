@@ -1,19 +1,41 @@
 # 📦 Safe-Edge Blackbox Wiki
 
-🏠 [Home](home)
+---
 
-🎯 [Project Overview](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview)
+🏠 [Home](Home)
 
-🏗️ [Architecture](at)
+---
 
-📍 [Hardware Layout](hl)
+🎯 **Project Overview**
+* [프로젝트 개요](Project-Overview)
 
-💾 [Data Lifecycle](dl)
+---
 
-🚀 [Roadmap & Progress](rp)
+🏗️ **Architecture**
+* [System Architecture](Architecture-System)
+* [Hardware Layout](Hardware-Layout)
+* [Data Lifecycle](Data-Lifecycle)
 
-🛠️ [Tech Wiki](tw)
+---
 
-🎬 [Scenarios](sen)
+🚀 [Roadmap & Progress](Roadmap-and-Progress)
 
-📝 [Development Log](dev)
+---
+
+🛠️ **Tech Wiki**
+* [⚙️ Hardware & Sensor](Hardware-Wiki)
+* [☸️ Kubernetes (K3s)](K3s-Wiki)
+* [🤖 Edge AI](Edge-AI-Wiki)
+* [🚀 DevOps](DevOps-Wiki)
+* [📊 Monitoring](Monitoring-Wiki)
+
+---
+
+🎬 **Scenarios**
+* [🟢 Phase 1: 평시 운영](Scenario-Phase1)
+* [🔴 Phase 2: 사고 발생](Scenario-Phase2)
+* [🟠 Phase 3: Failover](Scenario-Phase3)
+
+---
+
+📝 [Development Log](Development-Log)
