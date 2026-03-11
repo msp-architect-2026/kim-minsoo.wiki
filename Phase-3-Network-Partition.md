@@ -31,6 +31,7 @@
   Master ←──── Heartbeat ──── Worker 2 (AI 가동 중)
                                     │
                              Longhorn 복제 ──► Worker 1
+                                              ──► Master
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   🔌 랜선 절단 (T+0s)
@@ -62,7 +63,7 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Worker 1: AI 파드 Running 🟢
             사고 직전 데이터 포함한 Hot Storage 접근 가능
-            감시 영상 스트리밍 재개
+            AI 감지 재개 (YOLO + YAMNet + BME280)
 ```
 
 ---
@@ -201,7 +202,7 @@ kubectl get volumes -n longhorn-system
 |---|---|---|
 | **NotReady 감지** | 랜선 절단 후 **15초 이내** | *(테스트 후 기록)* |
 | **파드 Eviction** | NotReady 후 **40초 이내** | *(테스트 후 기록)* |
-| **Failover 완료 (RTO)** | 랜선 절단부터 W1 Running까지 **60초 이내** | *(테스트 후 기록)* |
+| **Failover 완료 (RTO)** | 랜선 절단부터 W1 Running까지 **2분(120초) 이내** | *(테스트 후 기록)* |
 | **데이터 보존 (RPO)** | 절단 직전 데이터 **0 손실** | *(테스트 후 기록)* |
 | **Longhorn 상태** | W1 Replica `Healthy` 전환 | *(테스트 후 기록)* |
 
