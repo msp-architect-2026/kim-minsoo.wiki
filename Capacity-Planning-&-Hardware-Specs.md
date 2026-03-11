@@ -82,8 +82,7 @@ Worker 2 평시 최대 부하
 | 저장소 | 위치 | 용량 | 역할 |
 |---|---|---|---|
 | Hot Storage | Worker 1, 2, Master 외장 SSD | 60GB (5시간 Windowing) | 시계열 감지 데이터 + 이벤트 스냅샷 실시간 복제 |
-| Cold Storage | Host PC HDD (NFS) | TB급 | 장기 아카이빙 |
-| OS | MicroSD Card | 32GB+ | OS 부팅 전용 |
+| Cold Storage | NFS (WinNFSd on Windows) | TB급 | 장기 아카이빙 |
 
 ### 📐 Hot Storage 60GB 산정 근거
 
@@ -114,6 +113,9 @@ Hot Storage 용량 추산 (5시간 기준)
 ```
 
 > 💡 60GB는 이벤트 스냅샷이 대량 발생하는 최악의 시나리오에서도 **5시간 데이터를 안전하게 보관**하기 위한 수치입니다.
+> Worker 2(Danger Zone)에서 쓰여진 데이터는 Longhorn이 Worker 1 + Master로 동기 복제하므로,
+> Worker 2가 파괴되는 순간에도 Worker 1의 SSD에 **동일한 데이터가 이미 존재**합니다.
+> Failover 발동 시 Worker 1이 즉시 해당 볼륨을 Attach하여 AI 파드를 재개합니다.
 
 ### 🔄 Hot → Cold 이관 주기
 
@@ -153,38 +155,8 @@ Cold Storage (NFS HDD, TB급)
 |---|---|
 | Raspberry Pi 5 × 3대 | 최대 27W × 3 = 81W |
 | L2 스위치 | 약 10W |
-| Host PC | 약 150~200W |
-| **합계** | **약 240~290W** |
+| **합계 (클러스터 단독)** | **약 91W** |
 
 ---
 
-## 4️⃣ TCO (총 소유 비용) 및 가성비 증명
 
-### 💰 비용 비교
-
-| 구분 | 레거시 방식 | **Safe-Edge Blackbox** |
-|---|---|---|
-| **하드웨어** | 산업용 HA 서버 2대: 수백만 원~ | Raspberry Pi 5 × 3대: **약 45만 원** |
-| **스토리지** | 상용 분산 스토리지 솔루션: 수백만 원~ | SSD × 2 + NFS: **약 10만 원** |
-| **소프트웨어 라이선스** | 연간 수십~수백만 원 | **100% 오픈소스: 0원** |
-| **유지보수** | 전문 엔지니어 계약 필요 | GitOps 자동화로 최소화 |
-| **구축 총 비용** | **최소 수천만 원+** | **약 60만 원 이하** |
-
-### 🏆 달성 성능 대비 비용
-
-```
-엔터프라이즈급 DR 성능을 60만 원으로 구현
-
-  RPO 0초      ← 일반적으로 수천만 원 스토리지 솔루션이 제공하는 수준
-  RTO 2분 이내 ← 산업용 이중화 서버가 제공하는 수준
-  3-Zone 분리  ← 데이터센터급 물리적 격리 개념 적용
-  GitOps 자동 배포 ← 엔터프라이즈 DevOps 파이프라인 수준
-```
-
-> 💡 **핵심 메시지**
-> 라즈베리파이 5 × 3대 + 오픈소스 스택 조합으로
-> 기존 레거시 방식 대비 **1/100 이하의 비용**으로 동등한 DR 성능을 달성했습니다.
-
----
-
-*→ 관련 문서: [📍 Hardware Layout](Hardware-Layout) | [💾 Data Lifecycle](Data-Lifecycle) | [🏛️ ADR](Architecture-Decision-Record)*
