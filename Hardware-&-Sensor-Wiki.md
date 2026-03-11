@@ -13,11 +13,19 @@
 #    Raspberry Pi Imager 사용 → 고급 설정에서 아래 항목 미리 설정
 #    - 호스트명, SSH 활성화, Wi-Fi(불필요 시 비활성), 사용자/비밀번호
 
-# 2. 고정 IP 설정 (/etc/dhcpcd.conf)
-interface eth0
-static ip_address=192.168.0.10/24   # Master: .10 / W1: .11 / W2: .12
-static routers=192.168.0.1
-static domain_name_servers=192.168.0.1
+# 2. 고정 IP 설정 (Netplan 방식 — Ansible network.yml 로 자동 배포)
+# /etc/netplan/99-safe-edge-eth0.yaml
+network:
+  version: 2
+  ethernets:
+    eth0:
+      dhcp4: false
+      addresses: [10.10.10.10/24]   # Master: .10 / W1: .11 / W2: .12
+      gateway4: 10.10.10.1
+      nameservers:
+        addresses: [8.8.8.8]
+# 적용 명령어
+# sudo netplan apply
 
 # 3. 호스트네임 변경
 sudo hostnamectl set-hostname master   # 각 노드에 맞게 변경
@@ -28,9 +36,9 @@ sudo reboot
 
 | 노드 | 호스트명 | IP |
 |---|---|---|
-| Master | `master` | `192.168.0.10` |
-| Worker 1 | `worker-1` | `192.168.0.11` |
-| Worker 2 | `worker-2` | `192.168.0.12` |
+| Master | `master` | `10.10.10.10` |
+| Worker 1 | `worker-1` | `10.10.10.11` |
+| Worker 2 | `worker-2` | `10.10.10.12` |
 
 ---
 
@@ -118,6 +126,4 @@ usb_max_current_enable=1
 # 기존 한 줄 끝에 띄어쓰기 후 아래 파라미터 추가 (줄 바꿈 없이)
 usbcore.autosuspend=-1
 ```
-
-> 🔗 이 설정이 필요한 이유 → [Ep 2. USB 전력 컷오프 트러블슈팅](#ep-2-라즈베리파이-5-usb-전력-컷오프-및-ssd-강제-절전-방어)
 
