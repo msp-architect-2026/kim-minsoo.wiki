@@ -14,12 +14,12 @@
     │
     │ git push
     ▼
-  GitLab (192.168.0.100)
+  GitLab (10.10.10.100)
   폐쇄망 자체 호스팅 저장소
     │
     │ Webhook 트리거
     ▼
-  ArgoCD (Master 노드 192.168.0.10)
+  ArgoCD (Master 노드 10.10.10.10)
   K3s 클러스터 상태 감시
     │
     │ Auto Sync
@@ -68,8 +68,7 @@ safe-edge-blackbox/          ← GitLab 리포지토리
 │       └── influxdb.yaml
 ├── docker/                  ← Dockerfile 모음
 │   ├── yolo/
-│   ├── yamnet/
-│   └── backup-sidecar/
+│   └── yamnet/
 └── scripts/                 ← 운영 스크립트
     ├── nfs-mount.sh
     └── failover-test.sh
@@ -100,7 +99,7 @@ kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath="{.data.password}" | base64 -d
 
 # ArgoCD CLI 로그인
-argocd login 192.168.0.10 \
+argocd login 10.10.10.10 \
   --username admin \
   --password <위에서 확인한 패스워드> \
   --insecure
@@ -110,7 +109,7 @@ argocd login 192.168.0.10 \
 
 ```bash
 # ArgoCD에 GitLab 저장소 등록
-argocd repo add http://192.168.0.100/safe-edge/blackbox.git \
+argocd repo add http://10.10.10.100/safe-edge/blackbox.git \
   --username <gitlab-user> \
   --password <gitlab-token>
 ```
@@ -127,7 +126,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: http://192.168.0.100/safe-edge/blackbox.git
+    repoURL: http://10.10.10.100/safe-edge/blackbox.git
     targetRevision: main
     path: k8s/                    # 배포 매니페스트 경로
   destination:
@@ -195,50 +194,57 @@ kubectl get pods
 
 ---
 
-## 5️⃣ IaC — Ansible 자동화 (보너스)
+## 5️⃣ IaC — Ansible 자동화
 
-전체 인프라 세팅을 코드로 재현 가능하게 만드는 보너스 작업입니다.
+전체 인프라 구성을 코드로 재현할 수 있도록 5개의 Playbook으로 자동화했습니다.
 
 ### 📁 Ansible 플레이북 구조
 
 ```
-ansible/
-├── inventory.ini            ← 노드 IP 목록
+~/safe-edge-ansible/
+├── ansible.cfg              ← remote_user=minsoo, private_key=~/.ssh/ansible_key
+├── inventory.ini            ← [master] 10.10.10.10 / [workers] 10.10.10.11, 10.10.10.12
 ├── playbooks/
-│   ├── 01-base-setup.yml    ← OS 설정, 고정 IP, 호스트네임
-│   ├── 02-k3s-install.yml   ← K3s 설치 및 클러스터 구성
-│   ├── 03-longhorn.yml      ← Longhorn 설치
-│   ├── 04-argocd.yml        ← ArgoCD 설치 및 GitLab 연동
-│   └── 05-monitoring.yml    ← Prometheus, InfluxDB 설치
-└── roles/
-    ├── common/
-    ├── k3s-master/
-    └── k3s-worker/
+│   ├── network.yml          ← Netplan 고정 IP (99-safe-edge-eth0.yaml 배포)
+│   ├── nfs.yml              ← NFS 마운트 (state: ephemeral, ghost link 방지)
+│   ├── tiering.yml          ← run_tiering.sh + run_photo_tiering.sh 배포 + crontab 등록
+│   └── healthcheck.yml      ← K3s 서비스/파드/NFS 상태 확인 + Slack 알림
+└── templates/
+    └── netplan_eth0.j2      ← Netplan 설정 템플릿
 ```
 
 ### 📋 inventory.ini 예시
 
 ```ini
+# inventory.ini
 [master]
-192.168.0.10 ansible_user=pi
+10.10.10.10
 
 [workers]
-192.168.0.11 ansible_user=pi
-192.168.0.12 ansible_user=pi
+10.10.10.11
+10.10.10.12
+```
 
-[all:vars]
-ansible_ssh_private_key_file=~/.ssh/id_rsa
+```ini
+# ansible.cfg
+[defaults]
+remote_user = minsoo
+private_key_file = ~/.ssh/ansible_key
+host_key_checking = False
 ```
 
 ### ▶️ 전체 인프라 한 번에 구성
 
 ```bash
-# 전체 플레이북 실행 (처음부터 클러스터 재구성)
-ansible-playbook -i ansible/inventory.ini \
-  ansible/playbooks/01-base-setup.yml \
-  ansible/playbooks/02-k3s-install.yml \
-  ansible/playbooks/03-longhorn.yml \
-  ansible/playbooks/04-argocd.yml \
-  ansible/playbooks/05-monitoring.yml
+# 개별 Playbook 실행
+ansible-playbook -i inventory.ini playbooks/network.yml      # 고정 IP 배포
+ansible-playbook -i inventory.ini playbooks/nfs.yml          # NFS 마운트
+ansible-playbook -i inventory.ini playbooks/tiering.yml      # 티어링 스크립트 + crontab
+ansible-playbook -i inventory.ini playbooks/healthcheck.yml  # 헬스체크 + Slack
+
+# SSH 키 최초 배포 (ansible_key 사전 생성 필요)
+ssh-keygen -t ed25519 -f ~/.ssh/ansible_key -N ""
+ansible-playbook -i inventory.ini playbooks/network.yml \
+  --extra-vars "ansible_ssh_pass=<초기비밀번호>"
 ```
 
