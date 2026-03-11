@@ -14,7 +14,7 @@
   Worker 2 (Danger)      Worker 1 (Buffer)      Master
   ┌──────────────┐       ┌──────────────┐    ┌────────┐
   │ Node Exporter│       │ Node Exporter│    │  ArgoCD│
-  │ BME280 수집  │       │ BME280 수집  │     └────────┘
+  │ AI 감지+센서 │       │ Node Exporter│     └────────┘
   └──────┬───────┘       └──────┬───────┘
          │                      │
          └──────────┬───────────┘
@@ -26,8 +26,8 @@
            └────────┬────────┘
                     │
            ┌────────▼────────┐
-           │    InfluxDB     │  ← 센서 시계열 데이터
-           │   (NodePort)    │    (온도, 습도, 기압)
+           │    InfluxDB     │  ← AI 감지 결과값(0/1) + BME280 센서 데이터
+           │   (NodePort)    │    (화재/자세/소음 감지값, 온도/습도/기압)
            │  Longhorn PVC  │  ← W2 파괴 시에도 데이터 보존
            └────────┬────────┘
                     │
@@ -72,7 +72,7 @@ kube-prometheus-stack 설치 시 Node Exporter가 자동으로 각 노드에 Dae
 
 ```bash
 # 수집되는 주요 메트릭 확인
-curl http://192.168.0.11:9100/metrics | grep -E "temperature|cpu|memory"
+curl http://10.10.10.11:9100/metrics | grep -E "temperature|cpu|memory"
 
 # 주요 수집 항목
 # node_cpu_seconds_total          ← CPU 사용률
@@ -106,21 +106,21 @@ spec:
     spec:
       containers:
       - name: influxdb
-        image: influxdb:2.7
+        image: arm64v8/influxdb:1.8
         ports:
         - containerPort: 8086
         env:
-        - name: DOCKER_INFLUXDB_INIT_MODE
-          value: setup
-        - name: DOCKER_INFLUXDB_INIT_USERNAME
+        - name: INFLUXDB_DB
+          value: safe_edge_db
+        - name: INFLUXDB_ADMIN_USER
           value: admin
-        - name: DOCKER_INFLUXDB_INIT_ORG
-          value: safe-edge
-        - name: DOCKER_INFLUXDB_INIT_BUCKET
-          value: sensor-data
+        - name: INFLUXDB_ADMIN_PASSWORD
+          value: admin1234
+        - name: INFLUXDB_HTTP_AUTH_ENABLED
+          value: "false"          # 클러스터 내부망 전용, 인증 생략
         volumeMounts:
         - name: influxdb-storage
-          mountPath: /var/lib/influxdb2    # 데이터 저장 경로
+          mountPath: /var/lib/influxdb     # 데이터 저장 경로
       volumes:
       - name: influxdb-storage
         persistentVolumeClaim:
@@ -144,7 +144,7 @@ spec:
 ```
 
 > 💡 **왜 InfluxDB를 Longhorn PVC에 연결하는가?**
-> InfluxDB가 일반 로컬 볼륨에 저장되면 Worker 2 파괴 시 센서 데이터도 함께 소실됩니다.
+> InfluxDB가 일반 로컬 볼륨에 저장되면 Worker 2 파괴 시 AI 감지 이력 및 센서 데이터가 함께 소실됩니다.
 > Longhorn PVC를 사용하면 실시간 복제로 Worker 1에도 센서 로그가 보존됩니다.
 
 ### 🌡️ BME280 센서 → InfluxDB 데이터 전송
@@ -175,7 +175,7 @@ while True:
         .field("humidity", bme280.humidity) \
         .field("pressure", bme280.pressure)
 
-    write_api.write(bucket="sensor-data", record=point)
+    write_api.write(bucket="safe_edge_db", record=point)
     time.sleep(5)    # 5초마다 기록
 ```
 
@@ -198,7 +198,7 @@ spec:
     app: prometheus
   ports:
   - port: 9090
-    nodePort: 30090          # 외부에서 192.168.0.1x:30090 으로 접근
+    nodePort: 30090          # 외부에서 10.10.10.1x:30090 으로 접근
 
 ---
 apiVersion: v1
@@ -212,7 +212,7 @@ spec:
     app: influxdb
   ports:
   - port: 8086
-    nodePort: 30086          # 외부에서 192.168.0.1x:30086 으로 접근
+    nodePort: 30086          # 외부에서 10.10.10.1x:30086 으로 접근
 ```
 
 ---
@@ -238,18 +238,18 @@ docker run -d \
 **Prometheus 연결**
 ```
 Grafana → Settings → Data Sources → Add data source → Prometheus
-URL: http://192.168.0.11:30090      ← Worker 1 NodePort
-(또는 192.168.0.12:30090)
+URL: http://10.10.10.11:30090      ← Worker 1 NodePort
+(또는 10.10.10.12:30090)
 ```
 
 **InfluxDB 연결**
 ```
 Grafana → Settings → Data Sources → Add data source → InfluxDB
-URL: http://192.168.0.11:30086
+URL: http://10.10.10.11:30086
 Query Language: Flux
 Organization: safe-edge
 Token: <influxdb-token>
-Default Bucket: sensor-data
+Database: safe_edge_db
 ```
 
 ### 📊 주요 대시보드 패널 구성
@@ -262,23 +262,92 @@ Default Bucket: sensor-data
 | **SSD 여유 공간** | Prometheus | `node_filesystem_avail_bytes` | 바 게이지 |
 | **현장 온도** | InfluxDB | `environment.temperature` | 시계열 그래프 |
 | **현장 습도** | InfluxDB | `environment.humidity` | 시계열 그래프 |
+| **현장 기압** | InfluxDB | `environment.pressure` | 시계열 그래프 |
+| **화재 감지** | InfluxDB | `fire_detection.value` (0/1) | Stat + Value Mapping |
+| **자세 이상 감지** | InfluxDB | `pose_detection.value` (0/1) | Stat + Value Mapping |
+| **이상 소음 감지** | InfluxDB | `sound_detection.value` (0/1) | Stat + Value Mapping |
 | **Longhorn 복제 상태** | Prometheus | `longhorn_volume_robustness` | 상태 패널 |
 | **노드 상태** | Prometheus | `kube_node_status_condition` | 테이블 |
 
-### 🚨 알림(Alert) 설정 (권장)
+### 🚨 알림(Alert) 설정 — Grafana + Slack Webhook
 
-```yaml
-# Grafana Alert Rule 예시
-# CPU 온도 80°C 초과 시 알림
-conditions:
-  - evaluator:
-      type: gt
-      params: [80]
-    query:
-      params: [A, 5m, now]
-    reducer:
-      type: avg
-    type: query
-message: "⚠️ Worker 2 CPU 온도 임계치 초과! 현장 확인 필요"
+Safe-Edge Blackbox는 Failover 3단계를 Slack으로 자동 알림합니다.
+
+---
+
+## 6️⃣ Grafana Slack 알람 구성
+
+### 📡 Slack Webhook 연동
+
+```
+Grafana → Alerting → Contact Points → Add contact point
+  Type: Slack
+  Webhook URL: https://hooks.slack.com/services/XXX/YYY/ZZZ
+  Title: Safe-Edge Blackbox Alert
+```
+
+### 🔔 3단계 Failover 알람 규칙
+
+**알람 1 — Worker 2 다운 감지**
+
+```
+패널: 노드 상태 (kube_node_status_condition)
+조건: worker-2 NotReady 상태 1분 이상 지속
+Type: Range  ← Type: Instant 사용 시 0 값 오평가 문제 발생
+Evaluate every: 1m  For: 1m
+메시지: "🔴 [Safe-Edge] Worker 2 다운 감지 — Failover 진행 중"
+```
+
+**알람 2 — Failover 완료 (Worker 1 AI 파드 Running)**
+
+```
+패널: 파드 상태 (kube_pod_status_phase)
+조건: safe-edge-ai 파드가 worker-1에서 Running 전환
+메시지: "🟡 [Safe-Edge] Failover 완료 — Worker 1에서 감시 재개"
+```
+
+**알람 3 — Worker 2 복구 감지**
+
+```
+패널: 노드 상태 (kube_node_status_condition)
+조건: worker-2 Ready 상태 복귀
+메시지: "🟢 [Safe-Edge] Worker 2 복구 — 정상 운영 복귀"
+```
+
+### ⚠️ Grafana Alert 타입 주의사항
+
+```
+❌ Type: Instant 사용 시 문제
+  → 마지막 단일 값만 평가 → 0으로 잘못 평가되는 경우 발생
+  → 알람이 울리거나 울리지 않아야 할 때 오작동
+
+✅ Type: Range 사용 권장
+  → 지정 시간 범위 내 데이터를 평가
+  → Replace Non-numeric with 0 옵션 함께 설정
+  → 안정적인 임계치 감지 가능
+```
+
+### 📊 Slack 알람 예시
+
+```
+🔴 [Safe-Edge] Worker 2 다운 감지
+─────────────────────────────────
+노드:    worker-2 (10.10.10.12)
+상태:    NotReady
+발생:    2026-03-12 14:32:05
+조치:    Failover 자동 진행 중 (Worker 1 대기)
+
+🟡 [Safe-Edge] Failover 완료
+─────────────────────────────────
+노드:    worker-1 (10.10.10.11)
+상태:    AI 파드 Running
+경과:    약 55초
+조치:    현장 감시 정상 재개 ✅
+
+🟢 [Safe-Edge] Worker 2 복구
+─────────────────────────────────
+노드:    worker-2 (10.10.10.12)
+상태:    Ready
+조치:    auto_failback.sh 실행 → AI 파드 원복 중
 ```
 
