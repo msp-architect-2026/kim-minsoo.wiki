@@ -75,14 +75,12 @@ Safe-Edge Blackbox의 접근
 ## 4️⃣ 기술 스택
 
 ### ⚙️ Infrastructure & OS
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
 | **OS** | Raspberry Pi OS Lite (64-bit) | GUI 제거로 RAM 500MB~1GB 확보, Headless 엣지 환경 최적화 |
 | **H/W** | Raspberry Pi 5 | 저전력 엣지 컴퓨팅, AI 연산 가능한 최소 사양 |
 
 ### ☸️ Container & Orchestration
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
 | **K8s** | K3s | 메모리 점유 500MB 이하, 완전한 K8s API 호환, Failover 자동화 |
@@ -91,23 +89,20 @@ Safe-Edge Blackbox의 접근
 | **스케줄링** | Node Affinity | AI 파드를 W2 우선 배치, 비상시 W1 이동 |
 
 ### 💾 Storage
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
-| **Hot Storage** | Longhorn (SSD) | 동기식 블록 복제로 RPO 0초 달성, 노드 파괴 시 즉시 볼륨 Attach |
+| **Hot Storage** | Longhorn (SSD) | 동기식 블록 복제(W2→W1→Master 3-Node)로 RPO 0초 달성, 노드 파괴 시 즉시 볼륨 Attach |
 | **Cold Storage** | NFS (Host PC HDD) | TB급 장기 보관, 엣지 리소스 소모 없음 |
 | **매체** | USB 3.0 외장 SSD | SD카드 수명 한계 및 I/O 병목 극복 |
 
 ### 🚀 DevOps & GitOps
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
 | **소스 관리** | GitLab (Docker on PC) | 폐쇄망 환경에서 자체 호스팅 필요 |
 | **배포 자동화** | ArgoCD | Git Push → 클러스터 자동 Sync, 현장 수동 배포 불필요 |
-| **IaC** | Ansible *(보너스)* | 전체 인프라 구성을 코드로 재현 가능하게 |
+| **IaC** | Ansible | 전체 인프라 구성을 코드로 재현 가능하게 (SSH키 배포 / Netplan 고정IP / NFS 마운트 / 티어링 스크립트 / 헬스체크+Slack) |
 
 ### 📡 Networking
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
 | **Load Balancer** | MetalLB | 클라우드 없는 온프레미스 환경에서 L2 VIP 라우팅 |
@@ -115,15 +110,14 @@ Safe-Edge Blackbox의 접근
 | **네트워크 튜닝** | MTU 9000 (Jumbo Frame) | Longhorn 복제 트래픽과 영상 스트리밍 대역폭 충돌 방지 |
 
 ### 📊 Monitoring & Observability
-
 | 분류 | 기술 | 선택 이유 |
 |---|---|---|
 | **메트릭 수집** | Prometheus | K3s 클러스터 내 표준 모니터링 스택 |
-| **시계열 DB** | InfluxDB | 온도·소리 등 센서 데이터 저장, Longhorn PVC 연동으로 보존 |
+| **시계열 DB** | InfluxDB | AI 감지 결과값(0/1) + BME280 센서 데이터 저장, Longhorn PVC 연동으로 보존 |
 | **시각화** | Grafana (Docker on PC) | 라즈베리파이 부하 제거, PC에서 통합 대시보드 운영 |
+| **알람** | Grafana + Slack Webhook | 3단계 Failover 알람 (W2 다운 / Failover 완료 / W2 복구) |
 
 ### 🤖 Edge AI
-
 | 분류 | 기술 | 역할 |
 |---|---|---|
 | **비전 AI** | YOLOv8 | 화재 감지, 작업자 자세 이상 감지 (Visual) |
@@ -131,13 +125,11 @@ Safe-Edge Blackbox의 접근
 | **구조** | 멀티모달 | 시각 + 청각 동시 감지로 오탐율 최소화 |
 
 ### 🔧 Hardware & Sensors
-
 | 분류 | 기술 | 용도 |
 |---|---|---|
 | **카메라** | Raspberry Pi Camera | 영상 입력 (`/dev/video0`) |
 | **마이크** | USB 마이크 | 오디오 입력 (`/dev/snd`) |
 | **환경 센서** | BME280 | 온도 / 습도 / 기압 측정 (I2C) |
-
 ---
 
 ## 5️⃣ 아키텍처 경계 (이 프로젝트에 없는 것들)
