@@ -31,7 +31,7 @@ Safe-Edge Blackbox는 **클라우드 없이 현장에서 직접 AI 추론**을 �
 | **감지 대상 1** | 🔥 화재 감지 (Fire Detection) |
 | **감지 대상 2** | 🧍 작업자 자세 이상 감지 (Pose Estimation) |
 | **출력** | 바운딩 박스 + 분류 라벨 + 신뢰도 점수 |
-| **저장** | 감지 이벤트 영상 프레임 → Longhorn Volume |
+| **저장** | 감지 결과값(0/1) → InfluxDB 상시 기록 / 이벤트 발생 시에만 스냅샷 이미지 → Longhorn Volume |
 
 ### 🎤 YAMNet — 오디오 AI (Audio Classification)
 
@@ -41,7 +41,7 @@ Safe-Edge Blackbox는 **클라우드 없이 현장에서 직접 AI 추론**을 �
 | **입력** | USB 마이크 (`/dev/snd`) |
 | **감지 대상** | 💥 폭발음, 이상 소음 분류 |
 | **출력** | 521개 오디오 클래스 중 Top-K 분류 결과 |
-| **저장** | 감지 이벤트 오디오 클립 + 분류 로그 → Longhorn Volume |
+| **저장** | 감지 결과값(0/1) → InfluxDB 상시 기록 / 이벤트 발생 시 감지 시각 + 분류 결과 로그 → Longhorn Volume |
 
 ---
 
@@ -72,10 +72,10 @@ Safe-Edge Blackbox는 **클라우드 없이 현장에서 직접 AI 추론**을 �
     (낮은 신뢰도)      (높은 신뢰도 ✅)
          │                 │
          ▼                 ▼
-    알림 기록         알림 + 영상 저장 + 센서 로그
+    알림 기록         알림 + 스냅샷 저장 + 센서 로그
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  모든 출력 → Longhorn Volume (W1 SSD로 실시간 복제)
+  모든 출력 → Longhorn Volume (W1 + Master SSD로 동기식 3-Node 복제)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -184,7 +184,7 @@ spec:
         operator: "Equal"
         value: "buffer"
         effect: "NoSchedule"
-        tolerationSeconds: 40
+        tolerationSeconds: 30
 
       containers:
       # ③ YOLO 컨테이너
@@ -215,26 +215,14 @@ spec:
           limits:
             memory: "2Gi"
 
-      # ⑤ 백업 사이드카 — Hot → Cold 자동 이관
-      - name: backup-sidecar
-        image: safe-edge/backup:latest
-        volumeMounts:
-        - name: hot-storage
-          mountPath: /data/hot
-        - name: cold-storage
-          mountPath: /data/cold
-        env:
-        - name: RETENTION_HOURS
-          value: "24"               # 24시간 경과 데이터를 Cold로 이관
-
       volumes:
       - name: hot-storage
         persistentVolumeClaim:
           claimName: hot-storage-pvc
-      - name: cold-storage
-        nfs:
-          server: 192.168.0.100
-          path: /nfs/cold-storage
+
+      # ※ Cold Storage 이관은 파드 외부 리눅스 crontab으로 처리
+      #   run_tiering.sh (매시 정각)      : InfluxDB 5시간치 CSV → NFS
+      #   run_photo_tiering.sh (10분마다) : 스냅샷 파일 → NFS
 ```
 
 ### 🔄 Failover 동작 흐름
