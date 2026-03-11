@@ -1,6 +1,6 @@
 # 🚀 Roadmap & Progress
 
-> 이 페이지는 Safe-Edge Blackbox의 2주 완성 개발 로드맵과 전체 51개 태스크의 진행 현황을 추적합니다.
+> 이 페이지는 Safe-Edge Blackbox의 2주 완성 개발 로드맵과 전체 55개 태스크의 진행 현황을 추적합니다.
 
 ---
 
@@ -24,8 +24,8 @@
   Day 8  📊  모니터링 연결   Prometheus/InfluxDB, Grafana 대시보드
   Day 9  📦  앱 배포         AI 파드 Affinity, 데이터 저장 로직
   Day 10 🔄  Failover 설정   파드 우선순위, Toleration
-  Day 11 💥  Crash Test      W2 랜선 제거 — 실전 폭발 시뮬레이션
-  Day 12 ⚙️  최적화          Failover 시간 단축 튜닝, NFS 백업 검증
+  Day 11 💥  Crash Test      W2 랜선 제거 + Ansible SSH키/Netplan 구성
+  Day 12 ⚙️  최적화 + IaC   Failover 튜닝, Ansible NFS/티어링/헬스체크 완성
   Day 13 🎬  시연 촬영       원테이크 시연 영상 촬영
   Day 14 📝  마무리          코드 정리, 최종 보고서 작성
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -120,8 +120,8 @@
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 30 | [테스트] NFS 쓰기 속도 측정 | ⬜ Ready | PC로 데이터를 옮길 때 병목이 없는지 쓰기 속도를 측정하여 Cold Storage 전략 검증 |
-| 31 | [테스트] Longhorn 데이터 복제 점검 | ⬜ Ready | W1 ↔ W2 SSD 간 데이터 복제가 끊김 없이 정상 동작하는지 Longhorn 대시보드로 확인 |
+| 30 | [테스트] NFS 쓰기 속도 측정 | ✅ Review | PC로 데이터를 옮길 때 병목이 없는지 쓰기 속도를 측정하여 Cold Storage 전략 검증 |
+| 31 | [테스트] Longhorn 데이터 복제 점검 | ✅ Review | W1 ↔ W2 SSD 간 데이터 복제가 끊김 없이 정상 동작하는지 Longhorn 대시보드로 확인 |
 
 ---
 
@@ -131,63 +131,60 @@
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 32 | [Kubernetes] Prometheus/InfluxDB 설치 | 🔄 In Progress | 클러스터 메트릭(CPU, 온도 등)과 센서 시계열 데이터를 수집하는 기록원 설치 |
-| 33 | [스토리지] InfluxDB 센서 데이터 Longhorn PVC 연동 | ⬜ Ready | W2 파괴 시 센서 데이터도 소실되지 않도록 InfluxDB 저장 경로를 Longhorn 볼륨에 연결 |
-| 34 | [네트워크] 모니터링 서비스 NodePort 개방 | ⬜ Ready | PC의 Grafana가 클러스터 내부 수집 엔드포인트에 접근할 수 있도록 네트워크 포트 개방 |
-| 35 | [Grafana] PC Grafana 연결 | ⬜ Ready | PC Grafana에서 클러스터 내부 데이터 소스(Prometheus, InfluxDB)를 데이터 소스로 연결 |
-| 36 | [Grafana] 대시보드 패널 생성 | ⬜ Ready | 온도, CPU 사용률, 스토리지 I/O 등 핵심 지표를 시각화하는 대시보드 패널 구성 |
+| 32 | [Kubernetes] Prometheus/InfluxDB 설치 | ✅ Review | 클러스터 메트릭(CPU, 온도 등)과 센서 시계열 데이터를 수집하는 기록원 설치 |
+| 33 | [스토리지] InfluxDB 센서 데이터 Longhorn PVC 연동 | ✅ Review | W2 파괴 시 센서 데이터도 소실되지 않도록 InfluxDB 저장 경로를 Longhorn 볼륨에 연결 |
+| 34 | [네트워크] 모니터링 서비스 NodePort 개방 | ✅ Review | PC의 Grafana가 클러스터 내부 수집 엔드포인트에 접근할 수 있도록 네트워크 포트 개방 |
+| 35 | [Grafana] PC Grafana 연결 | ✅ Review | PC Grafana에서 클러스터 내부 데이터 소스(Prometheus, InfluxDB)를 데이터 소스로 연결 |
+| 36 | [Grafana] 대시보드 패널 생성 | ✅ Review | 온도, CPU 사용률, 스토리지 I/O 등 핵심 지표를 시각화하는 대시보드 패널 구성 |
 
 #### 📦 Day 9: 애플리케이션 배포
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 37 | [Kubernetes] AI 파드 배포 설정 (Affinity) | ⬜ Ready | 평시에 AI 파드가 반드시 Worker 2에서만 실행되도록 Node Affinity 규칙 설정 |
-| 38 | [개발] 데이터 저장 로직 구현 | ⬜ Ready | AI가 생성한 영상 데이터를 Longhorn 볼륨에 저장하는 파이프라인 코드 작성 |
-| 39 | [개발] 백업 사이드카 컨테이너 구현 | ⬜ Ready | 오래된 Hot Data를 주기적으로 NFS(Cold Storage)로 이관하는 자동화 컨테이너 구현 |
+| 37 | [Kubernetes] AI 파드 배포 설정 (Affinity) | ✅ Review | 평시에 AI 파드가 반드시 Worker 2에서만 실행되도록 Node Affinity 규칙 설정 |
+| 38 | [개발] 데이터 저장 로직 구현 | ✅ Review | AI가 생성한 영상 데이터를 Longhorn 볼륨에 저장하는 파이프라인 코드 작성 |
+| 39 | [개발] 백업 사이드카 컨테이너 구현 | ✅ Review | 오래된 Hot Data를 주기적으로 NFS(Cold Storage)로 이관하는 자동화 컨테이너 구현 |
 
 #### 🔄 Day 10: Failover 로직 설정
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 40 | [Kubernetes] 파드 우선순위 설정 | ⬜ Ready | "평소엔 W2, 파괴되면 W1"이라는 우선순위 규칙을 K3s 스케줄러에 정의 |
-| 41 | [Kubernetes] Worker 1 Toleration 설정 | ⬜ Ready | W1이 비상시에만 AI 파드를 받을 수 있도록 특별 출입증(Toleration) 발급 |
+| 40 | [Kubernetes] 파드 우선순위 설정 | ✅ Review | "평소엔 W2, 파괴되면 W1"이라는 우선순위 규칙을 K3s 스케줄러에 정의 |
+| 41 | [Kubernetes] Worker 1 Toleration 설정 | ✅ Review | W1이 비상시에만 AI 파드를 받을 수 있도록 특별 출입증(Toleration) 발급 |
 
-#### 💥 Day 11: 리허설 (Crash Test)
-
-| # | 태스크 | 상태 | 설명 |
-|---|---|---|---|
-| 42 | [테스트] [실전] Worker 2 랜선 제거 | ⬜ Ready | 실제 폭발 사고처럼 W2의 통신을 물리적으로 차단하여 장애 상황 연출 |
-| 43 | [테스트] Worker 1 자동 재기동 확인 | ⬜ Ready | W2 다운 후 1분 이내에 W1에서 AI 파드가 자동으로 재기동되는지 눈으로 확인 |
-| 44 | [데이터] Worker 1 데이터 보존 확인 | ⬜ Ready | W2 파괴 직전까지의 영상 데이터가 W1 SSD에 손상 없이 남아있는지 무결성 검증 |
-
-#### ⚙️ Day 12: 최적화
+#### 💥 Day 11: 리허설 (Crash Test) + Ansible 기반 구축
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 45 | [테스트] PC NFS 백업 확인 | ⬜ Ready | Failover 이후 W1이 남은 데이터를 PC NFS로 정상 이관하는지 Cold Storage 파이프라인 검증 |
-| 46 | [Kubernetes] Failover 시간 단축 튜닝 | ⬜ Ready | 사고 감지부터 W1 복구까지의 시간을 1초라도 줄이기 위한 K3s 파라미터 미세 조정 |
+| 42 | [테스트] [실전] Worker 2 랜선 제거 | ✅ Review | 실제 폭발 사고처럼 W2의 통신을 물리적으로 차단하여 장애 상황 연출 |
+| 43 | [테스트] Worker 1 자동 재기동 확인 | ✅ Review | W2 다운 후 2분 이내에 W1에서 AI 파드가 자동으로 재기동되는지 눈으로 확인 |
+| 44 | [데이터] Worker 1 데이터 보존 확인 | ✅ Review | W2 파괴 직전까지의 영상 데이터가 W1 SSD에 손상 없이 남아있는지 무결성 검증 |
+| 45 | [Ansible] SSH 키 배포 자동화 | ✅ Review | 컨트롤 노드(WSL)에서 전 노드로 SSH 키를 자동 배포하여 패스워드 없는 자동화 기반 구성 |
+| 46 | [Ansible] Netplan 고정 IP 설정 (`network.yml`) | ✅ Review | `99-safe-edge-eth0.yaml` 템플릿을 전 노드에 배포하여 재부팅 후에도 `10.10.10.x` 고정 IP 유지 (DHCP 덮어쓰기 방지) |
+
+#### ⚙️ Day 12: 최적화 + Ansible IaC 완성
+
+| # | 태스크 | 상태 | 설명 |
+|---|---|---|---|
+| 47 | [테스트] PC NFS 백업 확인 | ✅ Review | Failover 이후 W1이 남은 데이터를 PC NFS로 정상 이관하는지 Cold Storage 파이프라인 검증 |
+| 48 | [Kubernetes] Failover 시간 단축 튜닝 | ✅ Review | 사고 감지부터 W1 복구까지의 시간을 1초라도 줄이기 위한 K3s 파라미터 미세 조정 |
+| 49 | [Ansible] NFS 마운트 자동화 (`nfs.yml`) | ✅ Review | `state: ephemeral` 방식으로 NFS를 안전하게 마운트. fstab 자동 등록 → systemd 충돌 문제 방지 |
+| 50 | [Ansible] 데이터 티어링 스크립트 배포 (`tiering.yml`) | ✅ Review | `run_tiering.sh` / `run_photo_tiering.sh` / `auto_failback.sh` 배포 및 crontab 3개 등록 (`#Ansible` 주석으로 식별) |
+| 51 | [Ansible] K3s 헬스체크 + Slack 알림 (`healthcheck.yml`) | ✅ Review | K3s 서비스 상태 / 파드 Running 여부 / NFS 마운트 확인 후 이상 시 Slack Webhook으로 자동 알림 |
 
 #### 🎬 Day 13: 최종 시연 및 촬영
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 47 | [프로젝트] 시나리오 리허설 | ⬜ Ready | 평시 → 폭발 → Failover → 영상 확인 전 과정을 끊김 없이 사전 연습 |
-| 48 | [프로젝트] 원테이크 시연 영상 촬영 | ⬜ Ready | 조작이 아님을 증명하기 위해 전체 시나리오를 편집 없이 한 번에 촬영 |
+| 52 | [프로젝트] 시나리오 리허설 | ✅ Review | 평시 → 폭발 → Failover → 영상 확인 전 과정을 끊김 없이 사전 연습 |
+| 53 | [프로젝트] 원테이크 시연 영상 촬영 | ✅ Review | 조작이 아님을 증명하기 위해 전체 시나리오를 편집 없이 한 번에 촬영 |
 
 #### 📝 Day 14: 마무리
 
 | # | 태스크 | 상태 | 설명 |
 |---|---|---|---|
-| 49 | [문서] 소스 코드 정리 | ⬜ Ready | 주석 작성, 폴더 구조 정리, 재현 가능한 코드 품질로 마무리 |
-| 50 | [문서] 최종 보고서 작성 | ⬜ Ready | 문제 정의 → 구현 → 결과 → 회고를 담은 최종 문서 작성 |
-
----
-
-### 🎁 보너스 과제
-
-| # | 태스크 | 상태 | 설명 |
-|---|---|---|---|
-| 51 | [자동화] Ansible 기반 인프라 배포 코드화(IaC) 작성 | ⬜ Ready | 수동으로 진행한 모든 세팅 과정을 Ansible 플레이북으로 자동화하여 명령어 한 줄로 전체 인프라를 재현 가능하게 구성 |
+| 54 | [문서] 소스 코드 정리 | ✅ Review | 주석 작성, 폴더 구조 정리, 재현 가능한 코드 품질로 마무리 |
+| 55 | [문서] 최종 보고서 작성 | ✅ Review | 문제 정의 → 구현 → 결과 → 회고를 담은 최종 문서 작성 |
 
 ---
 
@@ -203,18 +200,18 @@ Week 1 Foundation
   ✅ Day 5  AI 모듈 테스트     (5/5)  완료
   ✅ Day 4+ Longhorn & 네트워크 (4/4)  완료
   ✅ Day 6  DevOps 구축        (3/3)  완료 
-  🔄 Day 7  중간 점검          (0/2)  대기 
+  ✅ Day 7  중간 점검          (2/2)  완료 
 
 Week 2 Integration
 ─────────────────────────────────────────────────
-  🔄 Day 8  모니터링           (0/5)  진행 중
-  ⬜ Day 9  앱 배포            (0/3)  대기
-  ⬜ Day 10 Failover 설정      (0/2)  대기
-  ⬜ Day 11 Crash Test         (0/3)  대기
-  ⬜ Day 12 최적화             (0/2)  대기
-  ⬜ Day 13 시연 촬영          (0/2)  대기
-  ⬜ Day 14 마무리             (0/2)  대기
+  ✅ Day 8  모니터링           (5/5)  완료
+  ✅ Day 9  앱 배포            (3/3)  완료
+  ✅ Day 10 Failover 설정      (2/2)  완료
+  ✅ Day 11 Crash Test + Ansible 기반  (5/5)  완료
+  ✅ Day 12 최적화 + IaC 완성         (5/5)  완료
+  ✅ Day 13 시연 촬영                  (2/2)  완료
+  ✅ Day 14 마무리                     (2/2)  완료
 
-전체 진행률: 26 / 51 (51%)  🔄 Prometheus/InfluxDB 설치 진행 중
+전체 진행률: 55 / 55 (100%)  ✅ 전체 완료 (2026.03.12)
 ```
 
