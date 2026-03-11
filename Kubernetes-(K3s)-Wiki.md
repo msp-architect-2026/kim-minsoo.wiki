@@ -59,7 +59,7 @@ kubectl describe node master | grep Taint
 ```bash
 # Worker 1, Worker 2 각각에서 실행
 curl -sfL https://get.k3s.io | \
-  K3S_URL=https://192.168.0.10:6443 \
+  K3S_URL=https://10.10.10.10:6443 \
   K3S_TOKEN=<master-node-token> \
   sh -
 
@@ -136,29 +136,39 @@ metadata:
   name: longhorn
 provisioner: driver.longhorn.io
 parameters:
-  numberOfReplicas: "2"          # W1, W2 각각에 1개씩
+  numberOfReplicas: "3"          # W1, W2, Master 각각에 1개씩 (3-Node 복제)
   dataLocality: "disabled"
   replicaAutoBalance: "ignored"
 ```
 
-### 🗑️ 순환 저장 및 용량 임계치 설정
+### 🗑️ Hot Storage 5시간 Windowing 및 Cold 이관
+
+Longhorn의 RecurringJob(K3s CronJob) 방식은 CPU 폭주 이슈로 포기하고,
+Worker 1의 **리눅스 crontab**으로 데이터 이관을 처리합니다.
+
+```
+Hot Storage (InfluxDB + 이벤트 스냅샷, SSD 60GB)
+  │
+  ├── [run_tiering.sh — 매시 정각 crontab]
+  │     InfluxDB에서 최근 5시간치 데이터 CSV 추출
+  │     → NFS Cold Storage 이동 후 InfluxDB에서 삭제 (5시간 Windowing)
+  │
+  └── [run_photo_tiering.sh — 10분마다 crontab]
+        이벤트 스냅샷 파일 → NFS Cold Storage 이동
+```
+
+```bash
+# Worker 1 crontab 확인 (#Ansible: 주석으로 Ansible 관리 구분)
+crontab -l
+# #Ansible: tiering
+# 0 * * * * /home/minsoo/scripts/run_tiering.sh
+# */10 * * * * /home/minsoo/scripts/run_photo_tiering.sh
+# * * * * * /home/minsoo/scripts/auto_failback.sh
+```
 
 ```bash
 # Longhorn UI → Settings → Storage Minimal Available Percentage
 # 권장: 25% (60GB 볼륨 기준 약 15GB 여유 공간 유지)
-
-# 또는 볼륨별 RecurringJob 설정 (오래된 스냅샷 자동 삭제)
-kubectl apply -f - <<EOF
-apiVersion: longhorn.io/v1beta1
-kind: RecurringJob
-metadata:
-  name: snapshot-cleanup
-  namespace: longhorn-system
-spec:
-  task: snapshot-delete
-  retain: 5         # 최근 5개 스냅샷만 유지
-  cron: "0 * * * *" # 매 시간 실행
-EOF
 ```
 
 ---
@@ -189,7 +199,7 @@ spec:
         operator: "Equal"
         value: "buffer"
         effect: "NoSchedule"
-        tolerationSeconds: 40    # 40초 후 Eviction → Failover 발동
+        tolerationSeconds: 30    # 30초 후 Eviction → Failover 발동
 ```
 
 ### 🚨 비상시 — Worker 1 Toleration 설정
@@ -206,25 +216,43 @@ kubectl taint nodes worker-1 zone=buffer:NoSchedule
 
 ---
 
-## 5️⃣ Failover 튜닝 — RTO 1분 달성
+## 5️⃣ Failover 튜닝 — RTO 2분 이내 달성
 
 ### ⏱️ 기본값 vs 튜닝값
 
 | 파라미터 | 기본값 | 튜닝값 | 효과 |
 |---|---|---|---|
-| `node-monitor-grace-period` | 40s | **15s** | NotReady 감지 시간 단축 |
-| `node-monitor-period` | 5s | **2s** | Heartbeat 체크 주기 단축 |
-| `tolerationSeconds` | 300s (5분) | **40s** | Eviction 대기 시간 단축 |
+| 파드 `tolerationSeconds` | 300s (5분) | **30s** | Eviction 대기 시간 단축 |
 
-### ⚙️ K3s API Server 파라미터 튜닝
+> 💡 **K3s에서 Failover 시간 제어 방식**
+> 표준 K8s의 `node-monitor-grace-period` 서버 파라미터와 달리,
+> K3s 환경에서는 **파드 스펙의 `tolerationSeconds`** 를 직접 설정하여 Eviction 시간을 제어합니다.
+> 서버 파라미터 튜닝 없이 파드 YAML만 수정하면 됩니다.
 
-```bash
-# /etc/systemd/system/k3s.service.env 수정
-K3S_EXTRA_ARGS="--kube-controller-manager-arg=node-monitor-grace-period=15s \
-                --kube-controller-manager-arg=node-monitor-period=2s"
+### ⚙️ 파드 Toleration 설정 (실제 적용 방식)
 
-sudo systemctl daemon-reload
-sudo systemctl restart k3s
+```yaml
+# AI 파드 Deployment spec 내 tolerations 설정
+tolerations:
+- key: "node.kubernetes.io/unreachable"
+  operator: "Exists"
+  effect: "NoExecute"
+  tolerationSeconds: 30   # 노드 NotReady 후 30초 뒤 Eviction
+- key: "node.kubernetes.io/not-ready"
+  operator: "Exists"
+  effect: "NoExecute"
+  tolerationSeconds: 30
+```
+
+```
+Failover 타임라인
+──────────────────────────────────────────
+  T+0s    Worker 2 전원 차단 / 네트워크 단절
+  T+15s   K3s: Heartbeat 누락 → NotReady 감지
+  T+45s   tolerationSeconds 만료 → 파드 Eviction
+  T+50s   Worker 1 재스케줄링 + Longhorn Attach
+  T+120s 이내  AI 파드 Running → RTO 달성 ✅
+──────────────────────────────────────────
 ```
 
 ### 🛡️ 전원 차단 시 SSD 캐시 보호
@@ -245,6 +273,16 @@ sudo systemctl restart k3s
 
 ### 🌐 MetalLB 설치 및 IP 풀 설정
 
+> ⚠️ **K3s Klipper LB 비활성화 필수**
+> K3s는 기본적으로 Klipper ServiceLB를 내장합니다.
+> MetalLB와 동시에 활성화하면 LoadBalancer 서비스가 충돌하여 VIP 할당이 실패합니다.
+> **K3s 최초 설치 시 반드시 `--disable servicelb` 옵션을 추가해야 합니다.**
+>
+> ```bash
+> # K3s Master 설치 시 Klipper LB 비활성화 (최초 1회)
+> curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="--disable servicelb" sh -
+> ```
+
 ```bash
 # MetalLB 설치
 kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/main/config/manifests/metallb-native.yaml
@@ -258,7 +296,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 192.168.0.200-192.168.0.210   # VIP로 사용할 IP 범위
+  - 10.10.10.200-10.10.10.220   # VIP로 사용할 IP 범위
 ---
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
