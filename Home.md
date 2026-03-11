@@ -34,7 +34,7 @@
 ## 🗺️ 시스템 동작 한눈에 보기
 
 
-<img width="1024" height="300" alt="image" src="https://github.com/user-attachments/assets/dcb45867-d0c3-4064-86c1-b51a8ae5ba2b" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/dcb45867-d0c3-4064-86c1-b51a8ae5ba2b" />
 
 
 ---
