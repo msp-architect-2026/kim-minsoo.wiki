@@ -7,8 +7,9 @@
 ---
 
 🎯 **프로젝트 개요**
-* [프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview)
+* [🎯 프로젝트 개요](https://github.com/msp-architect-2026/kim-minsoo/wiki/Project%E2%80%90Overview)
 * [🧱 기술 스택](https://github.com/msp-architect-2026/kim-minsoo/wiki/tech%E2%80%90stack)
+* [💰 구축 비용 분석](https://github.com/msp-architect-2026/kim-minsoo/wiki/Cost-Analysis)
 ---
 
 🏗️ **아키텍처**
