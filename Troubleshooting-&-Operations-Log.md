@@ -20,6 +20,12 @@
 | [Ep 9](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep9) | 원격 레포지토리 empty 문제로 인한 접근 불가 | gitlab, ArcoCD | ✅ 해결 |
 | [Ep 10](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep10) | 라즈베리파이(ARM) 비호환 이미지 배포로 인한 파드 생성 불가 | gitlab, ArcoCD | ✅ 해결 |
 | [Ep 11](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep11) | wiki 페이지 미표시 문제 | github wiki | ✅ 해결 |
-|  |  |  |  |
+| [Ep 12](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep12) | 모니터링 스택 배포 에러 | Kgitlab, ArgoCD | ✅ 해결 |
+| [Ep 13](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep13) | 화재 감지 AI 파드 생성 및 배포 과정 문제 | gitlab, ArgoCD, AI | ✅ 해결 |
+| [Ep 14](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep14) | 데이터 분리 저장 중 K3s CronJob 에러 | K3s-CronJob | ✅ 해결 |
+| [Ep 15](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep15) | NFS STALE 마운트(유령 통로) 생성 | NFS | ✅ 해결 |
+| [Ep 16](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep16) | NFS 연결 검증 로직의 무한 대기 | NFS | ✅ 해결 |
+| [Ep 17](https://github.com/msp-architect-2026/kim-minsoo/wiki/ep17) | 재부팅 후 사진 백업 스크립트 실패 문제 | K3s, NFS | ✅ 해결 |
+
 
 
