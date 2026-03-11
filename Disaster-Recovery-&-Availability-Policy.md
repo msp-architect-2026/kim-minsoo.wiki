@@ -1,6 +1,6 @@
 # 🛡️ Disaster Recovery & Availability Policy
 
-> 이 문서는 엣지 환경의 물리적 파괴(Blackout) 상황에서도 **RPO 0초** 및 **RTO 1분**을 달성하기 위한 데이터 계층화(Hot/Cold) 보존 전략, 시스템 고가용성 보장 정책, 그리고 네트워크·보안 정책을 정의한 문서입니다.
+> 이 문서는 엣지 환경의 물리적 파괴(Blackout) 상황에서도 **RPO 0초** 및 **RTO 2분**을 달성하기 위한 데이터 계층화(Hot/Cold) 보존 전략, 시스템 고가용성 보장 정책, 그리고 네트워크·보안 정책을 정의한 문서입니다.
 
 ---
 
@@ -10,8 +10,8 @@
 
 | 지표 | 목표값 | 의미 | 구현 방식 |
 |---|---|---|---|
-| **RPO** (Recovery Point Objective) | **0초** | 데이터 유실률 0% — 사고 직전 1ms까지 보존 | Longhorn 동기식 블록 복제 |
-| **RTO** (Recovery Time Objective) | **1분 이내** | 사고 후 1분 내 감시 시스템 복구 | K3s Node Controller 튜닝 + 빠른 Eviction |
+| **RPO** (Recovery Point Objective) | **0초** | 데이터 유실률 0% — 사고 직전까지 보존 | Longhorn 동기식 블록 복제 |
+| **RTO** (Recovery Time Objective) | **2분 이내** | 사고 후 2분 내 감시 시스템 복구 | K3s Node Controller 튜닝 + 빠른 Eviction |
 
 ### 📌 RPO 0초의 구현 원리
 
@@ -23,29 +23,31 @@
   💥 폭발 발생
   → 마지막 백업 이후 데이터 소실 ❌
 
-Longhorn 동기식 복제 (RPO = 0)
+Longhorn 동기식 복제 (RPO = 0) — 3-Node 구성
 ─────────────────────────────────────────
   Worker 2: 쓰기 요청
-  → Longhorn: W2 SSD + W1 SSD 동시 기록
-  → 양쪽 완료 후에만 "쓰기 성공" 반환
-  💥 폭발 발생
-  → W1 SSD에 마지막 1ms까지 그대로 존재 ✅
+  → Longhorn: W2 SSD + W1 SSD + Master SSD 동시 기록
+    (Master는 NoSchedule Taint + Longhorn Toleration 설정으로 복제 참여)
+  → 3곳 모두 완료 후에만 "쓰기 성공" 반환
+  💥 Worker 2 폭발 발생
+  → W1 SSD + Master SSD 양쪽에 마지막까지 그대로 존재 ✅
+  → W2 단독 파괴로는 데이터 소실 불가
 ```
 
-### 📌 RTO 1분의 구현 원리
+### 📌 RTO 2분의 구현 원리
 
 ```
-K8s 기본값 (RTO ~5분)
+표준 K8s 기본값 (RTO ~5분)
 ─────────────────────────────────────────
   node-monitor-grace-period: 40s
   tolerationSeconds:          300s (5분)
   → 파드 이동까지 5분+ 소요 ❌
 
-K3s 튜닝값 (RTO < 1분)
+K3s 튜닝값 (RTO < 2분)
 ─────────────────────────────────────────
-  node-monitor-grace-period: 15s   ← 단축
-  tolerationSeconds:          40s  ← 단축
-  → T+55s 이내 Failover 완료 ✅
+  파드 스펙 tolerationSeconds: 30s  ← 단축
+  (K3s는 파드 Toleration으로 Eviction 시간 직접 제어)
+  → T+120s 이내 Failover 완료 ✅
 ```
 
 ---
@@ -59,9 +61,9 @@ K3s 튜닝값 (RTO < 1분)
 | 항목 | 내용 |
 |---|---|
 | **정의** | 최근 24시간 이내의 CCTV 영상 및 AI 추론 결과 |
-| **저장 위치** | Worker 1, 2 외장 SSD (Longhorn Volume) |
+| **저장 위치** | Worker 1, 2, Master 외장 SSD (Longhorn 3-Node Volume) |
 | **용량 정책** | 60GB 순환 저장 — 초과 시 가장 오래된 데이터 자동 삭제 |
-| **복제 방식** | Longhorn 동기식 미러링 (W2 생성 즉시 W1에 복제) |
+| **복제 방식** | Longhorn 동기식 미러링 (W2 생성 즉시 W1·Master에 동시 복제) |
 | **목적** | 사고 원인 분석을 위한 골든타임 데이터 확보 |
 
 ### ❄️ Cold Data — 장기 보관 아카이빙 데이터
@@ -69,8 +71,8 @@ K3s 튜닝값 (RTO < 1분)
 | 항목 | 내용 |
 |---|---|
 | **정의** | 24시간 경과 후 Hot에서 이관된 과거 데이터 |
-| **저장 위치** | Host PC HDD — NFS Server (`192.168.0.100`) |
-| **이관 방식** | K3s CronJob 또는 Sidecar 컨테이너 자동 실행 |
+| **저장 위치** | Host PC HDD — NFS Server (`10.10.10.100`) |
+| **이관 방식** | 리눅스 crontab (run_tiering.sh 매시 정각, run_photo_tiering.sh 10분마다) |
 | **용량** | TB급 대용량 (PC HDD) |
 | **목적** | 장기 법적 증거 보관 및 히스토리 관리 |
 
@@ -81,20 +83,25 @@ K3s 튜닝값 (RTO < 1분)
 ### 🟢 정상 상태
 
 ```
-Worker 2 SSD (Primary)   ←─── 동기식 복제 ──→   Worker 1 SSD (Replica)
-   Longhorn Volume                                  Longhorn Replica
-   [Active]                                         [Healthy]
+Worker 2 SSD (Primary)
+   Longhorn Volume
+   [Active]
+       │
+       │ 동기식 복제
+       ├──────────────────→ Worker 1 SSD (Replica) [Healthy]
+       └──────────────────→ Master SSD   (Replica) [Healthy]
+                             ※ Master: NoSchedule Taint + Longhorn Toleration 적용
 ```
 
 ### 🔴 장애 발생 시
 
 ```
-Worker 2 SSD (Primary)                         Worker 1 SSD (Replica)
-   [💥 소실 / Failed]            →              [즉시 Primary 승격]
-                                                 [Healthy → Active] ✅
+Worker 2 SSD (Primary)       Worker 1 SSD (Replica)    Master SSD (Replica)
+   [💥 소실 / Failed]    →    [즉시 Primary 승격]        [Healthy 유지]
+                               [Healthy → Active] ✅      [Replica 역할 유지] ✅
 ```
 
-- Worker 2의 Replica가 `Failed`로 전환되더라도 Worker 1의 Replica가 즉시 `Healthy` 상태를 유지합니다.
+- Worker 2가 파괴되어도 **W1·Master 2곳**에 복제본이 존재하여 이중 안전망 확보.
 - K3s가 Longhorn 볼륨을 Worker 1의 파드에 자동으로 Attach하여 서비스를 재개합니다.
 - 데이터 무결성은 MD5 해시 비교 및 파일 재생 테스트로 교차 검증합니다.
 
@@ -119,10 +126,10 @@ Worker 2 SSD (Primary)                         Worker 1 SSD (Replica)
 
 | 단계 | 이벤트 | 목표 시간 |
 |---|---|---|
-| 감지 | Heartbeat 누락 → NotReady 전환 | T+15s |
-| Eviction | tolerationSeconds 만료 → 파드 강제 종료 | T+40s |
-| 재스케줄링 | Worker 1에 파드 배치 + 볼륨 Attach | T+45s |
-| **완료** | **Worker 1 파드 Running → 감시 재개** | **T+55s** |
+| 감지 | Heartbeat 누락 → NotReady 전환 | T+20s |
+| Eviction | tolerationSeconds 만료 → 파드 강제 종료 | T+80s |
+| 재스케줄링 | Worker 1에 파드 배치 + 볼륨 Attach | T+100s |
+| **완료** | **Worker 1 파드 Running → 감시 재개** | **T+120s** |
 
 ---
 
@@ -138,11 +145,11 @@ Worker 2 SSD (Primary)                         Worker 1 SSD (Replica)
 ─────────────────────────────────────────────────
   [외부 인터넷] ── 접근 불가 (차단) ──► [사설망]
 
-  사설망 (192.168.0.x) 내부
-  ├── Master (192.168.0.10)
-  ├── Worker 1 (192.168.0.11)
-  ├── Worker 2 (192.168.0.12)
-  └── Host PC (192.168.0.100)  ← 유일한 관리 접점
+  사설망 (10.10.10.x) 내부
+  ├── Master (10.10.10.10)
+  ├── Worker 1 (10.10.10.11)
+  ├── Worker 2 (10.10.10.12)
+  └── Host PC (10.10.10.100)  ← 유일한 관리 접점
 ─────────────────────────────────────────────────
 ```
 
@@ -150,9 +157,9 @@ Worker 2 SSD (Primary)                         Worker 1 SSD (Replica)
 
 | 접근 유형 | 허용 IP | 비고 |
 |---|---|---|
-| SSH 접속 | `192.168.0.100` (Host PC) 만 허용 | 방화벽 규칙 |
-| `kubectl` 명령 | `192.168.0.100` 만 허용 | kubeconfig 접근 제한 |
-| ArgoCD GitOps | `192.168.0.100` GitLab Webhook | 내부망 한정 |
+| SSH 접속 | `10.10.10.100` (Host PC) 만 허용 | 방화벽 규칙 |
+| `kubectl` 명령 | `10.10.10.100` 만 허용 | kubeconfig 접근 제한 |
+| ArgoCD GitOps | `10.10.10.100` GitLab Webhook | 내부망 한정 |
 | Grafana 대시보드 | 내부망 전체 허용 | MetalLB VIP |
 
 ### 📡 포트 최소화 원칙
@@ -168,6 +175,3 @@ Worker 2 SSD (Primary)                         Worker 1 SSD (Replica)
 | InfluxDB | 30086 (NodePort) | 내부망 한정 |
 | SSH | 22 | Host PC IP 한정 |
 
----
-
-*→ 관련 문서: [💾 Data Lifecycle](Data-Lifecycle) | [🏗️ System Architecture](Architecture-System) | [💥 Chaos Engineering & Failover Test](Scenario-Phase2)*
