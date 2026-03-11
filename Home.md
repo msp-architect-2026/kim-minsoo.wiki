@@ -41,30 +41,7 @@
 
 ## 🏗️ 시스템 구성 요약
 
-```
-                    [관제실 - Safe Zone]
-                    ┌──────────────┐
-                    │   Master     │  Pi 5 (4GB)
-                    │  K3s 지휘   │  ArgoCD, 클러스터 관리
-                    └──────┬───────┘
-                           │ K3s Cluster
-          ┌────────────────┴────────────────┐
-          │                                 │
-   [안전 펜스 - Buffer Zone]        [현장 - Danger Zone]
-   ┌──────────────────┐            ┌──────────────────┐
-   │    Worker 1      │            │    Worker 2      │
-   │  Pi 5 (8GB)     │◄─ Longhorn─│  Pi 5 (8GB)     │
-   │  Hot Standby    │  실시간 복제 │  AI 풀가동       │
-   │  데이터 보존     │            │  YOLO + YAMNet  │
-   └──────────────────┘            └──────────────────┘
-          │
-   [NFS - Cold Storage]
-   ┌──────────────────┐
-   │    Host PC       │
-   │  과거 데이터      │
-   │  장기 보관        │
-   └──────────────────┘
-```
+<img width="600" height="480" alt="image" src="https://github.com/user-attachments/assets/7e700b85-efff-4d7b-9166-2a0d94503d5e" />
 
 ---
 
