@@ -13,7 +13,7 @@
 
   [관제실 - Safe Zone]
   ┌─────────────────────────────────┐
-  │  🖥️  Master (192.168.0.10)      │
+  │  🖥️  Master (10.10.10.10)      │
   │  상태: Ready ✅                  │
   │  역할: K3s 클러스터 감시         │
   │        ArgoCD 배포 관리          │
@@ -25,7 +25,7 @@
   [안전 펜스 - Buffer Zone]         [현장 - Danger Zone]
   ┌──────────────────────┐         ┌──────────────────────┐
   │  Worker 1            │         │  Worker 2            │
-  │  (192.168.0.11)      │◄────────│  (192.168.0.12)      │
+  │  (10.10.10.11)      │◄────────│  (10.10.10.12)      │
   │  상태: Ready ✅       │ Longhorn │  상태: Ready ✅       │
   │  역할: 대기 (Standby) │ 실시간   │  역할: AI 풀가동      │
   │  • 복제본 수신        │ 복제     │  • YOLO 화재 감지     │
@@ -36,7 +36,7 @@
    [NFS - Cold Storage]
    ┌──────────────────────┐
    │  Host PC             │
-   │  (192.168.0.100)     │
+   │  (10.10.10.100)     │
    │  Grafana 대시보드 표출 │
    │  Cold Data 장기 보관  │
    └──────────────────────┘
@@ -55,8 +55,8 @@
 
 ### 💥 Worker 2 (Active) — 현장 감시의 최전선
 
-- YOLO 컨테이너가 카메라(`/dev/video0`) 영상을 실시간으로 분석합니다.
-- YAMNet 컨테이너가 마이크(`/dev/snd`) 오디오를 실시간으로 분류합니다.
+- YOLO 컨테이너가 카메라(`/dev/video0`) 영상을 실시간으로 추론하여 화재/자세 감지 결과(0/1)를 InfluxDB에 기록하고, 위험 이벤트 발생 시 스냅샷을 저장합니다.
+- YAMNet 컨테이너가 마이크(`/dev/snd`) 오디오를 실시간으로 분류하여 이상 소음 감지 결과(0/1)를 InfluxDB에 기록합니다.
 - BME280 센서가 5초 간격으로 온도·습도·기압을 InfluxDB에 기록합니다.
 - 생성된 모든 데이터는 Longhorn 볼륨을 통해 Worker 1으로 실시간 복제됩니다.
 
@@ -64,12 +64,12 @@
 
 - AI 파드는 실행하지 않고 대기 상태를 유지합니다.
 - Worker 2에서 생성되는 데이터의 복제본을 SSD에 지속적으로 수신합니다.
-- 주기적으로 Hot Storage의 오래된 데이터(24시간 초과)를 NFS(Cold Storage)로 이관합니다.
+- 주기적으로 Hot Storage의 오래된 데이터(5시간 초과)를 NFS(Cold Storage)로 이관합니다.
 
 ### 🖥️ Host PC — 관제 허브
 
 - Grafana 대시보드에서 Worker 2의 CPU 온도, SSD 여유 공간, 감지 이벤트를 실시간으로 표출합니다.
-- Cold Storage(NFS)에 이관된 과거 영상을 보관하고 필요 시 즉시 조회합니다.
+- Cold Storage(NFS)에 이관된 과거 감지 데이터 및 이벤트 스냅샷을 보관하고 필요 시 즉시 조회합니다.
 - GitLab으로 코드를 관리하고 ArgoCD를 통해 배포를 트리거합니다.
 
 ---
@@ -77,25 +77,26 @@
 ## 3️⃣ 평시 데이터 흐름
 
 ```
-[매 프레임 / 매 5초]
+[매 주기 상시 수집]
 
-📷 카메라 + 🎤 마이크 + 🌡️ BME280
-       │
-       ▼
- Worker 2 AI 추론
- (YOLO + YAMNet + 센서 수집)
-       │
-       ▼
- Longhorn Volume (Worker 2 SSD)
-       │
-       │ 동기식 실시간 복제
-       ▼
- Longhorn Replica (Worker 1 SSD) ✅ 안전 보관
-       │
-       │ [24시간 초과 데이터 감지 시]
-       │  Sidecar 컨테이너 주기적 실행
-       ▼
- NFS Cold Storage (Host PC HDD) ✅ 장기 보관
+📷 카메라 (YOLO)  +  🎤 마이크 (YAMNet)  +  🌡️ BME280 센서
+       │                    │                      │
+       │ 감지 결과값(0/1)    │ 감지 결과값(0/1)     │ 온습도/기압 수치
+       └────────────────────┴──────────────────────┘
+                            │
+                            ▼
+              InfluxDB (시계열 DB, Longhorn PVC)  ← 상시 기록
+              + 위험 이벤트 감지 시에만 → 스냅샷 파일 저장
+                            │
+                            ▼
+        Longhorn Volume (Worker 2 SSD)
+                            │
+                            │ 동기식 실시간 복제
+                            ├──→ Longhorn Replica (Worker 1 SSD)  ✅ Buffer Zone
+                            └──→ Longhorn Replica (Master SSD)    ✅ Safe Zone
+
+[매시 정각]  run_tiering.sh      → InfluxDB 5시간치 CSV → NFS Cold Storage
+[10분마다]   run_photo_tiering.sh → 이벤트 스냅샷 파일  → NFS Cold Storage
 
 [실시간]
  Prometheus / InfluxDB (클러스터 내부)
@@ -136,4 +137,3 @@ kubectl top nodes
 
 ---
 
-*→ 다음: [🔴 Phase 2: 사고 발생](Scenario-Phase2)*
