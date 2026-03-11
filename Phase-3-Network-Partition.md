@@ -225,4 +225,3 @@ kubectl rollout restart deployment safe-edge-ai
 
 ---
 
-*→ 다음: [📝 Development Log](Development-Log)*
