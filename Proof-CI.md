@@ -114,6 +114,7 @@ Host PC에 GitLab 컨테이너를 직접 구동하여 **인터넷 없이 GitOps 
 
 **Sync 완료 후 Healthy / Synced 상태**
 
-<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/45c8be0f-e3ab-4593-aaa2-1f045d2cf143" />
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/b5a00c84-a82a-42d6-9b45-d16edf75f0f1" />
+
 
 ---
