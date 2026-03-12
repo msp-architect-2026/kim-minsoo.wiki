@@ -13,7 +13,7 @@
 | [ADR-02](#adr-02-컨테이너-오케스트레이션) | 컨테이너 오케스트레이션 | K3s | Docker Compose, K8s, MicroK8s |
 | [ADR-03](#adr-03-스토리지--데이터-보존) | 스토리지 & 데이터 보존 | 외장 SSD + Longhorn 3-Node | SD Card, NFS 단독 |
 | [ADR-04](#adr-04-네트워크--외부-노출) | 네트워크 & 외부 노출 | MetalLB + Traefik | Cloud LB, Nginx Ingress |
-| [ADR-05](#adr-05-gitops--배포-자동화) | GitOps & 배포 자동화 | ArgoCD + GitLab | Jenkins, Helm 수동 배포 |
+| [ADR-05](#adr-05-gitops--배포-자동화) | GitOps & 배포 자동화 | ArgoCD + GitLab + Helm | Jenkins, Kustomize |
 | [ADR-06](#adr-06-모니터링--시계열-데이터) | 모니터링 & 시계열 데이터 | Prometheus + InfluxDB + Grafana | ELK Stack, MySQL |
 | [ADR-07](#adr-07-ai-감지-파이프라인) | AI 감지 파이프라인 | YOLOv8 + YAMNet 멀티모달 | OpenCV, 단순 데시벨 임계치 |
 | [ADR-08](#adr-08-데이터-이관-자동화) | 데이터 이관 자동화 | 리눅스 crontab | K3s CronJob |
@@ -209,6 +209,30 @@ K3s 설치 시 Traefik이 기본 내장됩니다. 별도로 Nginx 컨테이너�
 **ArgoCD Master 노드 고정**
 
 ArgoCD는 `NodeSelector + Toleration` 패치로 Master 노드에 고정 배포합니다. Failover 시 AI 파드가 이동하더라도 ArgoCD는 항상 Safe Zone에서 안정적으로 동작합니다.
+
+**Helm Chart 도입 — ai-apps 패키지 관리**
+
+ArgoCD가 raw YAML이 아닌 Helm Chart를 읽어 렌더링 후 배포하도록 구성했습니다.
+
+| 항목 | raw YAML 방식 (기존) | ArgoCD + Helm (현재) |
+|---|---|---|
+| 이미지 변경 | deployment.yaml 직접 수정 | values.yaml 한 줄 수정 |
+| replicas 조정 | deployment.yaml 직접 수정 | values.yaml 한 줄 수정 |
+| 노드 설정 변경 | 파일마다 개별 수정 | values.yaml 한 곳에서 통합 관리 |
+| 설정 추적 | Git diff로 파악 어려움 | ArgoCD PARAMETERS 탭에서 즉시 확인 |
+
+```
+ai-apps/
+├── Chart.yaml          ← 차트 메타정보
+├── values.yaml         ← 환경 설정 변수 (이미지 태그, replicas, 노드명, tolerationSeconds)
+└── templates/
+    ├── namespace.yaml
+    ├── integrated-ai.yaml    ← {{ .Values.integratedAi.image }} 등 변수 참조
+    └── audio-deployment.yaml
+```
+
+ArgoCD Application에 `helm.valueFiles: [values.yaml]` 설정 후 자동 인식됩니다.
+values.yaml 수정 → git push → ArgoCD Auto Sync → 파드 자동 재배포까지 파이프라인이 완성됩니다.
 
 ---
 
