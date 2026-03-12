@@ -101,22 +101,12 @@ Playbook을 여러 번 실행해도 crontab이 중복 등록되지 않습니다.
 
 **ansible all -m ping → 전 노드 pong 응답**
 
-<!-- 스크린샷: ansible all -m ping → master/worker1/worker2 모두 pong 응답 화면 -->
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/8e5e3e09-842a-4f2a-993f-71415cfc4af8" />
 
 ---
 
 **Playbook 실행 결과 — PLAY RECAP**
 
-<!-- 스크린샷: ansible-playbook tiering.yml → PLAY RECAP (ok/changed/failed 항목) 화면 -->
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/e5058be3-5c27-4fb1-872c-65778b33da0c" />
 
 ---
-
-**crontab -l — 3개 crontab 등록 확인**
-
-<!-- 스크린샷: crontab -l → run_tiering / run_photo_tiering / auto_failback 3개 #Ansible 주석 포함 화면 -->
-
----
-
-> 📎 **관련 문서**
-> - [💾 엣지 맞춤형 데이터 티어링](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Data-Tiering) — tiering.yml이 배포하는 스크립트 상세
-> - [🔄 무중단 Failover & 자동 복구](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Failover) — auto_failback.sh crontab 등록
