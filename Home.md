@@ -1,4 +1,4 @@
-<center> # 🛡️ Safe-Edge Blackbox Wiki </center>
+# 🛡️ Safe-Edge Blackbox Wiki
 
 > **산업 현장의 화재·폭발 사고에서도 데이터는 살아남는다.**
 > 3-Node 고가용성(HA) 엣지 오케스트레이션 및 데이터 보존 시스템
