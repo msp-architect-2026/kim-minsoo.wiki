@@ -131,7 +131,7 @@ T + 복구  ── 랜선 재연결
 > 📸 `kubectl get pods -n ai-apps -o wide` 결과
 > - AI 파드가 `worker1` 노드로 이동하여 `Running` 상태인 화면
 
-<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/01b7fda2-0bd8-43b3-9971-11d0f9bad8c7" />
+<img width="1000" height="150" alt="image" src="https://github.com/user-attachments/assets/01b7fda2-0bd8-43b3-9971-11d0f9bad8c7" />
 
 ---
 
