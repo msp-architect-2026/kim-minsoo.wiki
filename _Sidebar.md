@@ -42,7 +42,7 @@
 
 ---
 
-🔥 **핵심 기술 실증 (Engineering Proof)**
+🔥 **핵심 기술**
 
 * [🔄 무중단 Failover & 자동 복구](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof%E2%80%90failover)
 * [🚨 무인 3단계 Slack 알람 파이프라인](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proo-alert)
