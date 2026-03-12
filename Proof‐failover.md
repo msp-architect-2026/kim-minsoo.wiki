@@ -101,7 +101,3 @@ T + 복구 ─── Worker2 랜선 재연결
 > [nodeAffinity](https://github.com/msp-architect-2026/kim-minsoo/wiki/nodeAffinity) / [tolerationSeconds](https://github.com/msp-architect-2026/kim-minsoo/wiki/tolerationSeconds) / [Longhorn HA](https://github.com/msp-architect-2026/kim-minsoo/wiki/Longhorn-ha) / [auto_failback.sh](https://github.com/msp-architect-2026/kim-minsoo/wiki/auto-failback)
  
 ---
-
-> 📎 **관련 문서**
-> - [🚨 무인 3단계 Slack 알람 파이프라인](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Slack-Alert)
-> - [☸️ Kubernetes (K3s) Wiki](https://github.com/msp-architect-2026/kim-minsoo/wiki/Kubernetes-(K3s)-Wiki)
