@@ -248,3 +248,83 @@ ansible-playbook -i inventory.ini playbooks/network.yml \
   --extra-vars "ansible_ssh_pass=<초기비밀번호>"
 ```
 
+
+---
+
+## 6️⃣ Helm Chart — ai-apps 패키지 관리
+
+### 📦 Chart 구조
+
+```
+ai-apps/
+├── Chart.yaml
+├── values.yaml
+└── templates/
+    ├── namespace.yaml
+    ├── integrated-ai.yaml
+    └── audio-deployment.yaml
+```
+
+### ⚙️ values.yaml 관리 항목
+
+```yaml
+integratedAi:
+  image: minsoo0919/safe-edge-ai:v6      # 배포 이미지 태그
+  imagePullPolicy: Always
+  preferredNode: worker2                  # 우선 배치 노드
+  tolerationSeconds: 30                   # Failover 감지 시간 (초)
+  replicas: 1
+
+audio:
+  image: minsoo0919/safe-edge-audio:v2
+  preferredNode: worker2
+  tolerationSeconds: 30
+  replicas: 1
+```
+
+### 🔗 ArgoCD 연동
+
+ArgoCD Application에 아래 설정을 추가하면 자동으로 Helm 모드로 동작합니다.
+
+```bash
+kubectl patch application safe-edge-combined-ai -n argocd --type=merge -p '
+{
+  "spec": {
+    "source": {
+      "helm": {
+        "valueFiles": ["values.yaml"]
+      }
+    }
+  }
+}'
+```
+
+설정 확인:
+
+```bash
+kubectl get application safe-edge-combined-ai -n argocd -o yaml | grep -A3 "helm:"
+# helm:
+#   valueFiles:
+#   - values.yaml
+```
+
+### 🔄 배포 시나리오
+
+```bash
+# 이미지 업데이트 — values.yaml만 수정 후 push
+# integratedAi.image: minsoo0919/safe-edge-ai:v6 으로 변경
+git add ai-apps/values.yaml
+git commit -m "feat: update ai image to v6"
+git push
+# → ArgoCD Auto Sync → 파드 자동 재배포 ✅
+
+# 렌더링 결과 드라이런으로 미리 확인
+helm template ai-apps ./ai-apps
+```
+
+### ⚠️ 적용 시 주의사항
+
+> **Namespace tracking-id 변경 감지**
+> Helm 마이그레이션 후 ArgoCD DIFF 화면에서 Namespace의 `argocd.argoproj.io/tracking-id` 어노테이션이 변경된 것으로 표시될 수 있습니다.
+> 기능 문제가 아니며 SYNC 버튼을 누르면 정상 완료됩니다.
+> 근본 해결: `ai-apps/templates/namespace.yaml`을 Chart에서 제거하면 발생하지 않습니다.
