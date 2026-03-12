@@ -97,13 +97,9 @@ T + 복구 ─── Worker2 랜선 재연결
 
 이 Failover가 동작하기 위해 아래 4가지 설정이 맞물려야 합니다.
 
-> 👉 **핵심 설계 4가지 상세 보기
-
-> [nodeAffinity](https://github.com/msp-architect-2026/kim-minsoo/wiki/nodeAffinity)
-> [tolerationSeconds](https://github.com/msp-architect-2026/kim-minsoo/wiki/tolerationSeconds)
-> [Longhorn HA](https://github.com/msp-architect-2026/kim-minsoo/wiki/Longhorn-HA)
-> [auto_failback.sh](https://github.com/msp-architect-2026/kim-minsoo/wiki/auto-failback)
-
+> 👉 **[핵심 설계 4가지 상세 보기 →](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Failover-Design)**
+> nodeAffinity / tolerationSeconds / Longhorn HA / auto_failback.sh
+ 
 ---
 
 > 📎 **관련 문서**
