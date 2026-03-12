@@ -41,5 +41,6 @@
 * [🟠 Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition)
 
 ---
+🪞 [Safe-Edge Blackbox 회고](https://github.com/msp-architect-2026/kim-minsoo/wiki/retro)
 
 🔨 [트러블슈팅 로그](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log)
