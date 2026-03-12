@@ -100,6 +100,12 @@ T + 복구 ─── Worker2 랜선 재연결
 > 👉 **[핵심 설계 4가지 상세 보기 →](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Failover-Design)**
 > nodeAffinity / tolerationSeconds / Longhorn HA / auto_failback.sh
 
+> 👉 **핵심 설계 4가지 상세 보기
+> [nodeAffinity](https://github.com/msp-architect-2026/kim-minsoo/wiki/nodeAffinity)
+> [tolerationSeconds](https://github.com/msp-architect-2026/kim-minsoo/wiki/tolerationSeconds)
+> [Longhorn HA](https://github.com/msp-architect-2026/kim-minsoo/wiki/Longhorn-HA)
+> [auto_failback.sh](https://github.com/msp-architect-2026/kim-minsoo/wiki/auto-failback)
+
 ---
 
 > 📎 **관련 문서**
