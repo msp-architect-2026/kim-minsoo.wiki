@@ -80,7 +80,7 @@
 - [🔴 Phase 2: 사고 발생](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-2-Incident) — 전원 차단 시뮬레이션 (Hard Blackout)
 - [🟠 Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition) — 네트워크 단절 및 임무 승계
 
-
+- [🪞 Safe-Edge Blackbox 회고](https://github.com/msp-architect-2026/kim-minsoo/wiki/retro)
 - [🔨 트러블슈팅 로그](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log) — 하드웨어·커널 레벨 이슈 해결 기록
 
 ---
