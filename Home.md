@@ -97,7 +97,7 @@
 
 ## 🔧 기술 스택 한눈에 보기
 
-`K3s` `Longhorn` `ArgoCD` `GitLab` `Prometheus` `InfluxDB` `Grafana`
+`K3s` `Longhorn` `ArgoCD` `GitLab` `Prometheus` `InfluxDB` `Grafana` `Helm`
 `MetalLB` `Traefik` `YOLOv8` `YAMNet` `Docker` `NFS` `Raspberry Pi 5`
 
 ---
