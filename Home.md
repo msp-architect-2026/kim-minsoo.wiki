@@ -81,7 +81,7 @@
 - [🔴 Phase 2: 사고 발생](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-2-Incident) — 전원 차단 시뮬레이션 (Hard Blackout)
 - [🟠 Phase 3: Failover](https://github.com/msp-architect-2026/kim-minsoo/wiki/Phase-3-Network-Partition) — 네트워크 단절 및 임무 승계
 
-### 🔥 핵심 기술 실증 (Engineering Proof)
+### 🔥 핵심 기술
 설계된 아키텍처가 실제 엣지 환경에서 완벽하게 동작함을 증명하는 실증 자료입니다.
 
 - [🔄 무중단 Failover & 자동 복구](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof%E2%80%90failover) — 노드 물리 파괴 30초 감지 → Worker1 자동 승계 실증
