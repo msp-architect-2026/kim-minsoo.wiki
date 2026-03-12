@@ -122,7 +122,7 @@ T + 복구  ── 랜선 재연결
 > 📸 `kubectl get pods -n ai-apps -o wide` 결과
 > - AI 파드가 `worker2` 노드에서 `Running` 상태인 화면
 
-<img width="2561" height="149" alt="image" src="https://github.com/user-attachments/assets/00874924-059d-4457-97e5-bb1cbf23cc94" />
+<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/00874924-059d-4457-97e5-bb1cbf23cc94" />
 
 ---
 
