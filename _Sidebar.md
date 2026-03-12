@@ -42,6 +42,4 @@
 
 ---
 
-📝 [개발 일지](https://github.com/msp-architect-2026/kim-minsoo/wiki/Development-Log)
-
 🔨 [트러블슈팅 로그](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log)
