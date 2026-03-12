@@ -10,12 +10,9 @@
 
 현장 장비가 폭발로 파괴되더라도, 클러스터를 지휘하는 두뇌와 데이터를 보관하는 금고는 안전한 곳에 살아남아야 합니다.
 
-```
 
 <img width="600" height="480" alt="image" src="https://github.com/user-attachments/assets/b46bf535-35ac-45a4-98c5-8be3aa24adbf" />
 
-
-```
 
 ---
 
