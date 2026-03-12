@@ -42,9 +42,14 @@
 
 ---
 
+🔥 핵심 기술 실증 (Engineering Proof)
+
 * [🔄 무중단 Failover & 자동 복구](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof%E2%80%90failover)
-
-
+* [🚨 무인 3단계 Slack 알람 파이프라인](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proo-alert)
+* [🚀 GitOps 기반 완전 자동화 배포](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-CI) 
+* [💾 엣지 맞춤형 데이터 티어링](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-tiering) 
+* [📊 실시간 AI 감지 모니터링 대시보드](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-monitoring) 
+* [⚙️ Ansible IaC — 3-Node 일괄 운영 자동화](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-ansible)
 ---
 
 🪞 [Safe-Edge Blackbox 회고](https://github.com/msp-architect-2026/kim-minsoo/wiki/retro)
