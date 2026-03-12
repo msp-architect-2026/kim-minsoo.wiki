@@ -70,4 +70,3 @@ T + 3~5m ─── Worker1 재스케줄링 완료
 
 ---
 
-> 📎 **다음 설계 →** [3. Longhorn HA — 노드 파괴 시 데이터 자동 승격](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Failover-Design-3-Longhorn)
