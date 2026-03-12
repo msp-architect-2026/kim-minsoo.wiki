@@ -94,7 +94,3 @@ Playbook을 여러 번 실행해도 동일한 crontab이 중복 등록되지 않
 
 ---
 
-> 📎 **관련 문서**
-> - [🔄 Failover 실증 대문 (결과 화면)](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Failover)
-> - [⚙️ Ansible IaC — 3-Node 일괄 운영 자동화](https://github.com/msp-architect-2026/kim-minsoo/wiki/Proof-Ansible-IaC)
-> - [🔨 트러블슈팅 로그 ep17](https://github.com/msp-architect-2026/kim-minsoo/wiki/Troubleshooting-&-Operations-Log) — KUBECONFIG 권한 초기화 이슈
