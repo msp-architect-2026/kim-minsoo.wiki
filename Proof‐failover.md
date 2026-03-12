@@ -122,7 +122,7 @@ T + 복구  ── 랜선 재연결
 > 📸 `kubectl get pods -n ai-apps -o wide` 결과
 > - AI 파드가 `worker2` 노드에서 `Running` 상태인 화면
 
-<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/00874924-059d-4457-97e5-bb1cbf23cc94" />
+<img width="1000" height="50" alt="image" src="https://github.com/user-attachments/assets/00874924-059d-4457-97e5-bb1cbf23cc94" />
 
 ---
 
@@ -131,7 +131,7 @@ T + 복구  ── 랜선 재연결
 > 📸 `kubectl get pods -n ai-apps -o wide` 결과
 > - AI 파드가 `worker1` 노드로 이동하여 `Running` 상태인 화면
 
-<img width="2847" height="448" alt="image" src="https://github.com/user-attachments/assets/01b7fda2-0bd8-43b3-9971-11d0f9bad8c7" />
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/01b7fda2-0bd8-43b3-9971-11d0f9bad8c7" />
 
 ---
 
@@ -140,7 +140,7 @@ T + 복구  ── 랜선 재연결
 > 📸 `kubectl get nodes` 결과
 > - `worker2`가 `NotReady` 상태, `worker1`이 `Ready` 상태인 화면
 
-<img width="1581" height="194" alt="image" src="https://github.com/user-attachments/assets/908203c6-b338-4a9f-a062-e90e72188978" />
+<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/908203c6-b338-4a9f-a062-e90e72188978" />
 
 ---
 
@@ -179,7 +179,7 @@ T + 복구  ── 랜선 재연결
 > 📸 Grafana → Alerting → Alert Rules 화면
 > - 3개 알람 규칙이 `Firing` / `Normal` 상태로 표시된 화면
 
-<img width="2782" height="677" alt="image" src="https://github.com/user-attachments/assets/a92b7105-ebbb-40ab-994d-aa95d4348479" />
+<img width="2782" height="300" alt="image" src="https://github.com/user-attachments/assets/a92b7105-ebbb-40ab-994d-aa95d4348479" />
 
 ---
 
