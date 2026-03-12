@@ -2,6 +2,7 @@
 
 > **산업 현장의 화재·폭발 사고에서도 데이터는 살아남는다.**
 > 3-Node 고가용성(HA) 엣지 오케스트레이션 및 데이터 보존 시스템
+<img width="484" height="708" alt="image" src="https://github.com/user-attachments/assets/bf958977-7570-4f35-bc51-9d40cd65e13c" />
 
 ---
 
